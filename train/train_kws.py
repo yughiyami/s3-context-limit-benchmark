@@ -38,6 +38,9 @@ def disable_power_throttling() -> None:
     kernel32 = ctypes.windll.kernel32
     kernel32.SetProcessInformation(kernel32.GetCurrentProcess(), 4,  # ProcessPowerThrottling
                                    ctypes.byref(state), ctypes.sizeof(state))
+    # Block idle sleep while this process runs (ES_CONTINUOUS | ES_SYSTEM_REQUIRED); a laptop
+    # that suspends mid-run stalls training for hours. Lid close and critical battery still win.
+    kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
 
 
 def class_index(words: list[str], tier: int, vocab: list[str]) -> tuple[list[str], np.ndarray]:
@@ -65,11 +68,12 @@ def augment(pcm: torch.Tensor, rng: np.random.Generator) -> torch.Tensor:
     b = pcm.shape[0]
     # Speed perturbation: linear resampling around the window centre, one factor per sample.
     speed = torch.from_numpy(rng.uniform(0.9, 1.1, (b, 1))).float()
-    grid = torch.arange(WINDOW_SAMPLES, dtype=torch.float32)[None, :]
-    pos = (grid - WINDOW_SAMPLES / 2) * speed + WINDOW_SAMPLES / 2
-    lo = pos.floor().clamp(0, WINDOW_SAMPLES - 2).long()
+    n = pcm.shape[1]
+    grid = torch.arange(n, dtype=torch.float32)[None, :]
+    pos = (grid - n / 2) * speed + n / 2
+    lo = pos.floor().clamp(0, n - 2).long()
     frac = (pos - lo).clamp(0, 1)
-    valid = (pos >= 0) & (pos <= WINDOW_SAMPLES - 1)
+    valid = (pos >= 0) & (pos <= n - 1)
     interp = pcm.gather(1, lo) * (1 - frac) + pcm.gather(1, lo + 1) * frac
     out = torch.where(valid, interp, torch.zeros(()))
     gain = torch.from_numpy(10 ** (rng.uniform(-6, 6, (b, 1)) / 20)).float()
