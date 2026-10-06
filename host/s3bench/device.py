@@ -1,0 +1,108 @@
+"""Serial client for the ESP32-S3 benchmark firmware."""
+
+import base64
+import json
+import time
+from dataclasses import dataclass, field
+
+import numpy as np
+import serial
+
+from . import protocol as proto
+
+PCM_CHUNK_SAMPLES = 1024
+
+
+class DeviceError(RuntimeError):
+    pass
+
+
+@dataclass
+class RunResult:
+    metrics: dict
+    features: np.ndarray | None = None
+    host_transfer_s: float = 0.0
+    log: list[str] = field(default_factory=list)
+
+
+class Device:
+    def __init__(self, port: str, baud: int = 921600, timeout: float = 5.0):
+        ser = serial.Serial()
+        ser.port = port
+        ser.baudrate = baud
+        ser.timeout = timeout
+        # Keep EN/IO0 released so opening the port does not reset or enter the bootloader.
+        ser.dtr = False
+        ser.rts = False
+        ser.open()
+        self.ser = ser
+        self.noise: list[str] = []
+
+    def close(self) -> None:
+        self.ser.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def _read_tagged(self, timeout: float) -> tuple[str, str]:
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            raw = self.ser.readline()
+            if not raw:
+                continue
+            line = raw.decode("utf-8", errors="replace").strip()
+            if not line.startswith("@"):
+                self.noise.append(line)
+                continue
+            tag, _, rest = line.partition(" ")
+            if tag == "@ERR":
+                raise DeviceError(rest)
+            return tag, rest
+        raise TimeoutError("no response from device")
+
+    def _expect(self, tag: str, timeout: float = 5.0) -> str:
+        while True:
+            got, rest = self._read_tagged(timeout)
+            if got == tag:
+                return rest
+            if got != "@BOOT":
+                self.noise.append(f"{got} {rest}")
+
+    def ping(self) -> dict:
+        self.ser.reset_input_buffer()
+        self.ser.write(proto.frame(proto.MSG_PING))
+        return json.loads(self._expect("@PONG"))
+
+    def run(self, pcm: np.ndarray, feature: str, asr: str = "none", utt_id: int = 0,
+            dump_features: bool = False, compute_timeout: float = 600.0) -> RunResult:
+        pcm = np.ascontiguousarray(pcm, dtype="<i2")
+        flags = proto.BEGIN_FLAG_DUMP_FEATURES if dump_features else 0
+        self.ser.reset_input_buffer()
+        self.ser.write(proto.frame(proto.MSG_BEGIN, proto.begin_payload(
+            utt_id, proto.FEATURES[feature], proto.ASRS[asr], flags, len(pcm))))
+        self._expect("@READY")
+
+        t0 = time.monotonic()
+        for start in range(0, len(pcm), PCM_CHUNK_SAMPLES):
+            chunk = pcm[start:start + PCM_CHUNK_SAMPLES]
+            self.ser.write(proto.frame(proto.MSG_PCM, chunk.tobytes()))
+            acked = int(self._expect("@ACK"))
+            if acked != start + len(chunk):
+                raise DeviceError(f"ack mismatch: {acked} != {start + len(chunk)}")
+        transfer_s = time.monotonic() - t0
+
+        self.ser.write(proto.frame(proto.MSG_END))
+        rows: dict[int, np.ndarray] = {}
+        while True:
+            tag, rest = self._read_tagged(compute_timeout)
+            if tag == "@F":
+                idx, b64 = rest.split(" ", 1)
+                rows[int(idx)] = np.frombuffer(base64.b64decode(b64), dtype="<f4")
+            elif tag == "@RESULT":
+                metrics = json.loads(rest)
+                break
+        feats = np.stack([rows[i] for i in sorted(rows)]) if rows else None
+        return RunResult(metrics=metrics, features=feats, host_transfer_s=transfer_s)
