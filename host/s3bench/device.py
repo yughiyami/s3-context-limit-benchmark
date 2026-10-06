@@ -11,6 +11,8 @@ import serial
 from . import protocol as proto
 
 PCM_CHUNK_SAMPLES = 1024
+# Chunks sent before waiting for an ACK; 6 x 2 KB stays well inside the 16 KB device RX buffer.
+MAX_CHUNKS_IN_FLIGHT = 6
 
 
 class DeviceError(RuntimeError):
@@ -76,22 +78,30 @@ class Device:
         self.ser.write(proto.frame(proto.MSG_PING))
         return json.loads(self._expect("@PONG"))
 
-    def run(self, pcm: np.ndarray, feature: str, asr: str = "none", utt_id: int = 0,
+    def _check_ack(self, expected: int) -> None:
+        acked = int(self._expect("@ACK"))
+        if acked != expected:
+            raise DeviceError(f"ack mismatch: {acked} != {expected}")
+
+    def run(self, pcm: np.ndarray, feature: str, asr: str = "none", utt_id: int = 0, model: int = 0,
             dump_features: bool = False, compute_timeout: float = 600.0) -> RunResult:
         pcm = np.ascontiguousarray(pcm, dtype="<i2")
         flags = proto.BEGIN_FLAG_DUMP_FEATURES if dump_features else 0
         self.ser.reset_input_buffer()
         self.ser.write(proto.frame(proto.MSG_BEGIN, proto.begin_payload(
-            utt_id, proto.FEATURES[feature], proto.ASRS[asr], flags, len(pcm))))
+            utt_id, proto.FEATURES[feature], proto.ASRS[asr], flags, len(pcm), model)))
         self._expect("@READY")
 
         t0 = time.monotonic()
+        expected = []  # cumulative sample counts still waiting for their @ACK
         for start in range(0, len(pcm), PCM_CHUNK_SAMPLES):
             chunk = pcm[start:start + PCM_CHUNK_SAMPLES]
             self.ser.write(proto.frame(proto.MSG_PCM, chunk.tobytes()))
-            acked = int(self._expect("@ACK"))
-            if acked != start + len(chunk):
-                raise DeviceError(f"ack mismatch: {acked} != {start + len(chunk)}")
+            expected.append(start + len(chunk))
+            if len(expected) >= MAX_CHUNKS_IN_FLIGHT:
+                self._check_ack(expected.pop(0))
+        while expected:
+            self._check_ack(expected.pop(0))
         transfer_s = time.monotonic() - t0
 
         self.ser.write(proto.frame(proto.MSG_END))

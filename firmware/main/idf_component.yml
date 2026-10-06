@@ -1,3 +1,4 @@
 dependencies:
   idf: ">=5.4"
   espressif/esp-dsp: "^1.5.0"
+  espressif/esp-dl: "^3.1.0"

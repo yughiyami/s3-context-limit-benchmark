@@ -1,0 +1,70 @@
+"""Runs the packed word classifiers on the ESP32-S3 and compares them with the PC reference.
+
+  .venv/Scripts/python train/eval_device.py --n 300
+
+Every model sees the same first-N test windows (centred, clean), built exactly as in training.
+Results: results/device_kws.json (summary per model) and results/raw/device_kws.jsonl (per window).
+"""
+
+import argparse
+import json
+import sys
+import time
+
+import numpy as np
+
+from data import REPO, load_segments, vocabulary
+from train_kws import UNK, class_index, place
+
+sys.path.insert(0, str(REPO / "host"))
+from s3bench.device import Device  # noqa: E402
+
+
+def main() -> None:
+    p = argparse.ArgumentParser()
+    p.add_argument("--port", default="COM9")
+    p.add_argument("--n", type=int, default=300)
+    p.add_argument("--only", nargs="*", help="model names from models/packed_index.json")
+    args = p.parse_args()
+
+    index = {int(k): v for k, v in json.loads((REPO / "models" / "packed_index.json").read_text()).items()}
+    seg = load_segments()
+    vocab = vocabulary()
+    test_ids = np.array([i for i in range(len(seg)) if seg.splits[i] == "test"])[:args.n]
+    windows = place(seg, test_ids, None).numpy().astype(np.int16)
+
+    (REPO / "results" / "raw").mkdir(parents=True, exist_ok=True)
+    summary = {}
+    with Device(args.port) as dev, open(REPO / "results" / "raw" / "device_kws.jsonl", "w", encoding="utf-8") as raw:
+        for model_idx, name in index.items():
+            if args.only and name not in args.only:
+                continue
+            metrics = json.loads((REPO / "models" / name / "metrics.json").read_text(encoding="utf-8"))
+            classes, labels = class_index(seg.words, metrics["tier"], vocab)
+            unk = classes.index(UNK) if UNK in classes else -1
+            gold = labels[test_ids]
+            preds, t_feat, t_asr, load_us, model_bytes, heap_min = [], [], [], 0, 0, []
+            t0 = time.time()
+            for k, pcm in enumerate(windows):
+                m = dev.run(pcm, metrics["feature"], "kws", utt_id=k, model=model_idx).metrics
+                preds.append(m["class"]); t_feat.append(m["t_feat_us"]); t_asr.append(m["t_asr_us"])
+                load_us = max(load_us, m["load_us"]); model_bytes = max(model_bytes, m["model_bytes"])
+                heap_min.append(m["heap_int_min"])
+                raw.write(json.dumps({"model": name, "k": k, "gold": int(gold[k]), **m}) + "\n")
+            pred = np.array(preds)
+            inv = gold != unk
+            summary[name] = {
+                "feature": metrics["feature"], "tier": metrics["tier"], "n": len(pred),
+                "device_acc": float((pred == gold).mean()),
+                "device_acc_in_vocab": float((pred[inv] == gold[inv]).mean()) if inv.any() else None,
+                "pc_float_acc": metrics["test"]["acc"], "pc_int8_acc": metrics.get("test_int8", {}).get("acc"),
+                "t_feat_ms": float(np.median(t_feat) / 1000), "t_asr_ms": float(np.median(t_asr) / 1000),
+                "load_ms": load_us / 1000, "model_bytes": model_bytes, "espdl_bytes": metrics.get("espdl_bytes"),
+                "heap_int_min": int(min(heap_min)), "wall_s": round(time.time() - t0, 1),
+            }
+            print(name, json.dumps(summary[name]), flush=True)
+    (REPO / "results" / "device_kws.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

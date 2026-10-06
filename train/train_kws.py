@@ -9,6 +9,7 @@ does not cover the whole vocabulary. Outputs go to models/kws_<feature>_t<tier>/
 import argparse
 import json
 import math
+import sys
 import time
 from pathlib import Path
 
@@ -21,6 +22,22 @@ from features import DIMS, WINDOW_SAMPLES, compute
 from models import DSCNN
 
 UNK = "<unk>"
+
+
+def disable_power_throttling() -> None:
+    """Windows 11 runs background processes in EcoQoS (~1 core); opt this process out."""
+    if sys.platform != "win32":
+        return
+    import ctypes
+
+    class State(ctypes.Structure):
+        _fields_ = [("Version", ctypes.c_ulong), ("ControlMask", ctypes.c_ulong), ("StateMask", ctypes.c_ulong)]
+
+    execution_speed = 0x1
+    state = State(1, execution_speed, 0)  # control the flag, and turn it off
+    kernel32 = ctypes.windll.kernel32
+    kernel32.SetProcessInformation(kernel32.GetCurrentProcess(), 4,  # ProcessPowerThrottling
+                                   ctypes.byref(state), ctypes.sizeof(state))
 
 
 def class_index(words: list[str], tier: int, vocab: list[str]) -> tuple[list[str], np.ndarray]:
@@ -63,6 +80,29 @@ def augment(pcm: torch.Tensor, rng: np.random.Generator) -> torch.Tensor:
     return (out + noise).clamp(-32768, 32767)
 
 
+class BatchStream(torch.utils.data.IterableDataset):
+    """Endless augmented feature batches, built in DataLoader worker processes.
+
+    Batch preparation (placement, augmentation, front-end) costs about as much CPU as the
+    model step, so running it in workers overlaps the two. Each worker loads the segment
+    cache itself instead of receiving ~400 MB pickled from the parent.
+    """
+
+    def __init__(self, feature, train_ids, labels, weights, batch, seed):
+        self.feature, self.train_ids, self.labels = feature, train_ids, labels
+        self.weights, self.batch, self.seed = weights, batch, seed
+
+    def __iter__(self):
+        torch.set_num_threads(1)
+        info = torch.utils.data.get_worker_info()
+        rng = np.random.default_rng([self.seed, info.id if info else 0])
+        seg = load_segments()
+        while True:
+            ids = rng.choice(self.train_ids, size=self.batch, p=self.weights)
+            feats = compute(self.feature, augment(place(seg, ids, rng), rng)).unsqueeze(1)
+            yield feats, torch.from_numpy(self.labels[ids])
+
+
 def evaluate(model, feature, segments, ids, labels, unk_idx, batch=512) -> dict:
     model.eval()
     preds = []
@@ -87,14 +127,17 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--feature", choices=list(DIMS), required=True)
     p.add_argument("--tier", type=int, required=True)
-    p.add_argument("--epochs", type=int, default=20)
+    p.add_argument("--epochs", type=int, default=15)
     p.add_argument("--steps", type=int, default=200)
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--unk-share", type=float, default=0.15)
     p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--threads", type=int, default=4, help="4 beats 8 on this CPU; run jobs in parallel instead")
+    # 4 physical cores: model math on 4 threads, batch preparation in 2 single-thread workers.
+    p.add_argument("--threads", type=int, default=4)
+    p.add_argument("--workers", type=int, default=2)
     args = p.parse_args()
 
+    disable_power_throttling()
     torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
@@ -129,16 +172,19 @@ def main() -> None:
     out_dir = REPO / "models" / f"kws_{args.feature}_t{tier}"
     out_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
+    stream = iter(torch.utils.data.DataLoader(
+        BatchStream(args.feature, train_ids, labels, w, args.batch, args.seed),
+        batch_size=None, num_workers=args.workers, prefetch_factor=4, persistent_workers=True))
     for epoch in range(args.epochs):
         model.train()
         running = 0.0
         for _ in range(args.steps):
-            ids = rng.choice(train_ids, size=args.batch, p=w)
-            feats = compute(args.feature, augment(place(seg, ids, rng), rng)).unsqueeze(1)
+            feats, y = next(stream)
             feats = feats.to(memory_format=torch.channels_last)
-            loss = F.cross_entropy(model(feats), torch.from_numpy(labels[ids]), label_smoothing=0.05)
+            loss = F.cross_entropy(model(feats), y, label_smoothing=0.05)
             opt.zero_grad(); loss.backward(); opt.step(); sched.step()
             running += loss.item()
+        print(f"epoch {epoch + 1:3d} loss={running / args.steps:.3f} {time.time() - t0:.0f}s", flush=True)
         if epoch % 5 == 4 or epoch == args.epochs - 1:
             ev = evaluate(model, args.feature, seg, test_ids, labels, unk_idx)
             print(f"epoch {epoch + 1:3d} loss={running / args.steps:.3f} test={ev} {time.time() - t0:.0f}s", flush=True)

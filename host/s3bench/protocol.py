@@ -13,7 +13,7 @@ MSG_END = 0x04
 BEGIN_FLAG_DUMP_FEATURES = 0x01
 
 FEATURES = {"logmel40": 1, "mfcc13": 2}
-ASRS = {"none": 0}
+ASRS = {"none": 0, "kws": 1}
 
 
 def frame(msg_type: int, payload: bytes = b"") -> bytes:
@@ -24,5 +24,5 @@ def frame(msg_type: int, payload: bytes = b"") -> bytes:
     return MAGIC + header + payload + bytes([checksum])
 
 
-def begin_payload(utt_id: int, feature: int, asr: int, flags: int, n_samples: int) -> bytes:
-    return struct.pack("<IBBBI", utt_id, feature, asr, flags, n_samples)
+def begin_payload(utt_id: int, feature: int, asr: int, flags: int, n_samples: int, model: int = 0) -> bytes:
+    return struct.pack("<IBBBIB", utt_id, feature, asr, flags, n_samples, model)

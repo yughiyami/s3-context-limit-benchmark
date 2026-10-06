@@ -19,7 +19,6 @@
 #define HOST_BAUD 921600
 #define UART_RX_BUF 16384
 #define SAMPLE_RATE 16000
-#define MAX_TEXT 1024
 
 typedef struct {
     bool active;
@@ -27,6 +26,7 @@ typedef struct {
     uint8_t feature;
     uint8_t asr;
     uint8_t flags;
+    uint8_t model; /* optional 12th BEGIN byte: model index for ASR_KWS */
     uint32_t n_samples;
     uint32_t received;
     int16_t *pcm;
@@ -34,7 +34,6 @@ typedef struct {
 
 static utterance_t s_utt;
 static proto_parser_t s_parser;
-static char s_text[MAX_TEXT];
 
 static uint32_t rd_u32(const uint8_t *p) { return p[0] | (p[1] << 8) | (p[2] << 16) | ((uint32_t)p[3] << 24); }
 
@@ -81,6 +80,7 @@ static void handle_begin(const proto_frame_t *f)
     s_utt.asr = f->payload[5];
     s_utt.flags = f->payload[6];
     s_utt.n_samples = rd_u32(&f->payload[7]);
+    s_utt.model = f->len >= 12 ? f->payload[11] : 0;
     s_utt.pcm = heap_caps_malloc(sizeof(int16_t) * (s_utt.n_samples ? s_utt.n_samples : 1), MALLOC_CAP_SPIRAM);
     if (!s_utt.pcm) {
         reply_error("begin_nomem", (int)s_utt.n_samples);
@@ -140,8 +140,9 @@ static void handle_end(void)
         utterance_release();
         return;
     }
-    err = asr_run((asr_id_t)s_utt.asr, &feats, s_text, sizeof(s_text));
-    int64_t t2 = esp_timer_get_time();
+    asr_result_t asr;
+    err = asr_run((asr_id_t)s_utt.asr, s_utt.model, &feats, &asr);
+    int64_t t2 = esp_timer_get_time() - asr.load_us; /* inference only; model load reported apart */
     if (err != ESP_OK) {
         reply_error("asr", err);
         features_free(&feats);
@@ -168,13 +169,15 @@ static void handle_end(void)
     printf("@RESULT {\"utt\":%" PRIu32 ",\"feature\":\"%s\",\"asr\":\"%s\",\"samples\":%" PRIu32
            ",\"frames\":%d,\"dims\":%d,\"t_feat_us\":%lld,\"t_asr_us\":%lld,\"rtf\":%.6f,"
            "\"sum\":%.6f,\"min\":%.6f,\"max\":%.6f,\"heap_int\":%u,\"heap_int_min\":%u,"
-           "\"heap_int_min_before\":%u,\"heap_psram\":%u,\"text\":\"%s\"}\n",
+           "\"heap_int_min_before\":%u,\"heap_psram\":%u,\"model\":%u,\"class\":%d,\"score\":%.5f,"
+           "\"load_us\":%lld,\"model_bytes\":%u}\n",
            s_utt.utt_id, features_name((feature_id_t)s_utt.feature), asr_name((asr_id_t)s_utt.asr),
            s_utt.n_samples, feats.n_frames, feats.n_dims, (long long)(t1 - t0), (long long)(t2 - t1),
            audio_s > 0 ? (t_feat_s + t_asr_s) / audio_s : 0.0, sum, total ? vmin : 0.0f, total ? vmax : 0.0f,
            (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
            (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL), (unsigned)int_min_before,
-           (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM), s_text);
+           (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM), s_utt.model, asr.cls, asr.score,
+           (long long)asr.load_us, (unsigned)asr.model_bytes);
     fflush(stdout);
 
     features_free(&feats);
