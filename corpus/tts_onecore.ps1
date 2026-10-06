@@ -18,6 +18,7 @@ function Wait-Op($op, [Type]$resultType) {
 [Windows.Storage.Streams.DataReader, Windows.Storage.Streams, ContentType = WindowsRuntime] | Out-Null
 
 $synth = New-Object Windows.Media.SpeechSynthesis.SpeechSynthesizer
+$synth.Options.IncludeWordBoundaryMetadata = $true
 $voices = [Windows.Media.SpeechSynthesis.SpeechSynthesizer]::AllVoices
 
 $done = 0
@@ -35,6 +36,12 @@ foreach ($line in [IO.File]::ReadAllLines($Jobs, [Text.Encoding]::UTF8)) {
     $reader.ReadBytes($bytes)
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($out)) | Out-Null
     [IO.File]::WriteAllBytes($out, $bytes)
+    $cues = foreach ($track in $stream.TimedMetadataTracks) {
+        if ($track.Id -eq 'SpeechWord') {
+            foreach ($cue in $track.Cues) { "{0}`t{1}" -f $cue.StartTime.TotalSeconds.ToString('F3', [Globalization.CultureInfo]::InvariantCulture), $cue.Text }
+        }
+    }
+    [IO.File]::WriteAllLines("$out.words.tsv", [string[]]@($cues), (New-Object Text.UTF8Encoding($false)))
     $reader.Dispose(); $stream.Dispose()
     $done++
     if ($done % 200 -eq 0) { Write-Host "synthesized $done" }
