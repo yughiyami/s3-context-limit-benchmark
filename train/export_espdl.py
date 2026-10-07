@@ -52,28 +52,47 @@ def quantized_accuracy(graph, feature, tier, n_eval: int) -> dict:
             "acc_in_vocab": float((pred[inv] == gold[inv]).mean()) if inv.any() else None}
 
 
-def export(model_dir, n_eval: int) -> None:
+# int8 uses esp-ppq layer-wise equalization: at 1121 words the last pointwise conv amplified
+# upstream int8 noise to 56% noise/signal and accuracy fell to 19.5% (mfcc13); equalization brings
+# it back to 87.3%. Forcing only the last conv + head to int16 did not help (19.1%), because the
+# error originates upstream. int16 runs the whole network in 16 bits.
+PRECISIONS = ("int8", "int16")
+
+
+def export(model_dir, n_eval: int, precision: str = "int8") -> None:
     from esp_ppq.api import espdl_quantize_torch
 
     model, ckpt = load(model_dir)
     feature = ckpt["feature"]
     calib = torch.from_numpy(np.load(model_dir / "calib.npy"))
     loader = DataLoader(calib, batch_size=1, shuffle=False)
+    from esp_ppq.api.setting import QuantizationSettingFactory
+
+    # int16 keeps esp-ppq's built-in default (setting=None): passing espdl_setting() explicitly
+    # gave worse int16 accuracy (logmel40 at 1121 words: 38.7% vs 76.7% with the default).
+    setting = None
+    if precision == "int8":
+        setting = QuantizationSettingFactory.espdl_setting()
+        setting.equalization = True
+        setting.equalization_setting.iterations = 10
+        setting.equalization_setting.value_threshold = 0.4
+    out_file = model_dir / f"model_{precision}.espdl"
     graph = espdl_quantize_torch(
-        model=model, espdl_export_file=str(model_dir / "model.espdl"), calib_dataloader=loader,
+        model=model, espdl_export_file=str(out_file), calib_dataloader=loader,
         calib_steps=len(calib), input_shape=[1, 1, N_FRAMES, DIMS[feature]], target="esp32s3",
-        num_of_bits=8, device="cpu", error_report=False, export_test_values=False, verbose=0)
+        num_of_bits=16 if precision == "int16" else 8, setting=setting,
+        device="cpu", error_report=False, export_test_values=False, verbose=0)
     metrics = json.loads((model_dir / "metrics.json").read_text(encoding="utf-8"))
-    metrics["test_int8"] = quantized_accuracy(graph, feature, metrics["tier"], n_eval)
-    metrics["espdl_bytes"] = (model_dir / "model.espdl").stat().st_size
+    metrics[f"test_{precision}"] = quantized_accuracy(graph, feature, metrics["tier"], n_eval)
+    metrics[f"espdl_bytes_{precision}"] = out_file.stat().st_size
     (model_dir / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
-    print(f"{model_dir.name}: float acc={metrics['test']['acc']:.3f} int8 acc={metrics['test_int8']['acc']:.3f} "
-          f"size={metrics['espdl_bytes']} B", flush=True)
+    print(f"{model_dir.name}: float acc={metrics['test']['acc']:.3f} {precision} acc={metrics[f'test_{precision}']['acc']:.3f} "
+          f"size={out_file.stat().st_size} B", flush=True)
 
 
 def pack() -> None:
-    files = sorted(MODELS.glob("kws_*/model.espdl"))
-    index = {i: f.parent.name for i, f in enumerate(files)}
+    files = sorted(MODELS.glob("kws_*/model_int*.espdl"))
+    index = {i: f"{f.parent.name}@{f.stem.split('_', 1)[1]}" for i, f in enumerate(files)}
     subprocess.run([sys.executable, str(PACKER), "-m", *map(str, files), "-o", str(MODELS / "packed.espdl")], check=True)
     (MODELS / "packed_index.json").write_text(json.dumps(index, indent=2), encoding="utf-8")
     print(f"packed {len(files)} models -> {MODELS / 'packed.espdl'} ({(MODELS / 'packed.espdl').stat().st_size} B)")
@@ -84,11 +103,13 @@ def main() -> None:
     p.add_argument("--only", nargs="*", help="model directory names (default: all)")
     p.add_argument("--n-eval", type=int, default=1500, help="test windows for the int8 accuracy check")
     p.add_argument("--pack-only", action="store_true")
+    p.add_argument("--precision", choices=PRECISIONS, nargs="+", default=list(PRECISIONS))
     args = p.parse_args()
     if not args.pack_only:
         dirs = [MODELS / n for n in args.only] if args.only else sorted(d.parent for d in MODELS.glob("kws_*/model.pt"))
         for d in dirs:
-            export(d, args.n_eval)
+            for precision in args.precision:
+                export(d, args.n_eval, precision)
     pack()
 
 

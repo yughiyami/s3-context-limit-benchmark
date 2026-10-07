@@ -39,7 +39,8 @@ def main() -> None:
         for model_idx, name in index.items():
             if args.only and name not in args.only:
                 continue
-            metrics = json.loads((REPO / "models" / name / "metrics.json").read_text(encoding="utf-8"))
+            model_dir, precision = name.split("@")
+            metrics = json.loads((REPO / "models" / model_dir / "metrics.json").read_text(encoding="utf-8"))
             classes, labels = class_index(seg.words, metrics["tier"], vocab)
             unk = classes.index(UNK) if UNK in classes else -1
             gold = labels[test_ids]
@@ -57,9 +58,10 @@ def main() -> None:
                 "feature": metrics["feature"], "tier": metrics["tier"], "n": len(pred),
                 "device_acc": float((pred == gold).mean()),
                 "device_acc_in_vocab": float((pred[inv] == gold[inv]).mean()) if inv.any() else None,
-                "pc_float_acc": metrics["test"]["acc"], "pc_int8_acc": metrics.get("test_int8", {}).get("acc"),
+                "precision": precision, "pc_float_acc": metrics["test"]["acc"],
+                "pc_quant_acc": metrics.get(f"test_{precision}", {}).get("acc"),
                 "t_feat_ms": float(np.median(t_feat) / 1000), "t_asr_ms": float(np.median(t_asr) / 1000),
-                "load_ms": load_us / 1000, "model_bytes": model_bytes, "espdl_bytes": metrics.get("espdl_bytes"),
+                "load_ms": load_us / 1000, "model_bytes": model_bytes, "espdl_bytes": metrics.get(f"espdl_bytes_{precision}"),
                 "heap_int_min": int(min(heap_min)), "wall_s": round(time.time() - t0, 1),
             }
             print(name, json.dumps(summary[name]), flush=True)
