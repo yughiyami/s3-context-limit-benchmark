@@ -22,7 +22,7 @@ from s3bench.device import Device  # noqa: E402
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--port", default="COM9")
+    p.add_argument("--port", default="auto")
     p.add_argument("--n", type=int, default=300)
     p.add_argument("--only", nargs="*", help="model names from models/packed_index.json")
     args = p.parse_args()

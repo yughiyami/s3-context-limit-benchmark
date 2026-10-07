@@ -65,7 +65,7 @@ def cmd_run(args) -> int:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="s3bench")
-    parser.add_argument("--port", default="COM9")
+    parser.add_argument("--port", default="auto")
     parser.add_argument("--baud", type=int, default=921600)
     sub = parser.add_subparsers(dest="cmd", required=True)
 

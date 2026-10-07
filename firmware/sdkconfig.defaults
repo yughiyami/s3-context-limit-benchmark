@@ -25,3 +25,7 @@ CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
 CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=n
 CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=n
 CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+
+# The app drives the native USB-Serial-JTAG port itself (second host link), so the
+# console must not also write there.
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y

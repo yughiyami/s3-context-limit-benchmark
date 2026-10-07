@@ -1,11 +1,13 @@
 #include <float.h>
 #include <inttypes.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
 
 #include "asr.h"
 #include "driver/uart.h"
 #include "driver/uart_vfs.h"
+#include "driver/usb_serial_jtag.h"
 #include "esp_chip_info.h"
 #include "esp_heap_caps.h"
 #include "esp_idf_version.h"
@@ -37,17 +39,42 @@ static proto_parser_t s_parser;
 
 static uint32_t rd_u32(const uint8_t *p) { return p[0] | (p[1] << 8) | (p[2] << 16) | ((uint32_t)p[3] << 24); }
 
+/*
+ * The host can talk through UART0 (CH343 bridge) or the S3 native USB-Serial-JTAG port.
+ * Each link has its own parser; replies go to the link that delivered the last frame.
+ */
+typedef enum { LINK_UART, LINK_USB } host_link_t;
+static host_link_t s_link = LINK_UART;
+
+static void host_write(const char *buf, size_t len)
+{
+    if (s_link == LINK_USB) {
+        usb_serial_jtag_write_bytes(buf, len, pdMS_TO_TICKS(1000));
+    } else {
+        uart_write_bytes(HOST_UART, buf, len);
+    }
+}
+
+static void host_printf(const char *fmt, ...)
+{
+    static char line[1024];
+    va_list ap;
+    va_start(ap, fmt);
+    int n = vsnprintf(line, sizeof(line), fmt, ap);
+    va_end(ap);
+    if (n > 0) {
+        host_write(line, n < (int)sizeof(line) ? (size_t)n : sizeof(line) - 1);
+    }
+}
+
 static void reply(const char *line)
 {
-    fputs(line, stdout);
-    fputc('\n', stdout);
-    fflush(stdout);
+    host_printf("%s\n", line);
 }
 
 static void reply_error(const char *what, int code)
 {
-    printf("@ERR {\"what\":\"%s\",\"code\":%d}\n", what, code);
-    fflush(stdout);
+    host_printf("@ERR {\"what\":\"%s\",\"code\":%d}\n", what, code);
 }
 
 static void utterance_release(void)
@@ -60,12 +87,11 @@ static void handle_ping(void)
 {
     esp_chip_info_t chip;
     esp_chip_info(&chip);
-    printf("@PONG {\"chip\":\"esp32s3\",\"rev\":%d,\"cores\":%d,\"idf\":\"%s\",\"psram\":%u,"
+    host_printf("@PONG {\"chip\":\"esp32s3\",\"rev\":%d,\"cores\":%d,\"idf\":\"%s\",\"psram\":%u,"
            "\"heap_int\":%u,\"heap_psram\":%u}\n",
            chip.revision, chip.cores, esp_get_idf_version(), (unsigned)esp_psram_get_size(),
            (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
            (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
-    fflush(stdout);
 }
 
 static void handle_begin(const proto_frame_t *f)
@@ -88,8 +114,7 @@ static void handle_begin(const proto_frame_t *f)
         return;
     }
     s_utt.active = true;
-    printf("@READY %" PRIu32 "\n", s_utt.utt_id);
-    fflush(stdout);
+    host_printf("@READY %" PRIu32 "\n", s_utt.utt_id);
 }
 
 static void handle_pcm(const proto_frame_t *f)
@@ -105,8 +130,7 @@ static void handle_pcm(const proto_frame_t *f)
     }
     memcpy(&s_utt.pcm[s_utt.received], f->payload, n * 2);
     s_utt.received += n;
-    printf("@ACK %" PRIu32 "\n", s_utt.received);
-    fflush(stdout);
+    host_printf("@ACK %" PRIu32 "\n", s_utt.received);
 }
 
 static void dump_features(const feature_out_t *out)
@@ -117,9 +141,8 @@ static void dump_features(const feature_out_t *out)
         size_t olen = 0;
         mbedtls_base64_encode(b64, sizeof(b64), &olen, (const unsigned char *)&out->data[i * out->n_dims], row_bytes);
         b64[olen] = '\0';
-        printf("@F %d %s\n", i, b64);
+        host_printf("@F %d %s\n", i, b64);
     }
-    fflush(stdout);
 }
 
 static void handle_end(void)
@@ -166,7 +189,7 @@ static void handle_end(void)
     double audio_s = (double)s_utt.n_samples / SAMPLE_RATE;
     double t_feat_s = (t1 - t0) / 1e6;
     double t_asr_s = (t2 - t1) / 1e6;
-    printf("@RESULT {\"utt\":%" PRIu32 ",\"feature\":\"%s\",\"asr\":\"%s\",\"samples\":%" PRIu32
+    host_printf("@RESULT {\"utt\":%" PRIu32 ",\"feature\":\"%s\",\"asr\":\"%s\",\"samples\":%" PRIu32
            ",\"frames\":%d,\"dims\":%d,\"t_feat_us\":%lld,\"t_asr_us\":%lld,\"rtf\":%.6f,"
            "\"sum\":%.6f,\"min\":%.6f,\"max\":%.6f,\"heap_int\":%u,\"heap_int_min\":%u,"
            "\"heap_int_min_before\":%u,\"heap_psram\":%u,\"model\":%u,\"class\":%d,\"score\":%.5f,"
@@ -178,7 +201,6 @@ static void handle_end(void)
            (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL), (unsigned)int_min_before,
            (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM), s_utt.model, asr.cls, asr.score,
            (long long)asr.load_us, (unsigned)asr.model_bytes);
-    fflush(stdout);
 
     features_free(&feats);
     utterance_release();
@@ -205,6 +227,20 @@ static void dispatch(const proto_frame_t *f)
     }
 }
 
+static void poll_link(host_link_t link, proto_parser_t *parser, const uint8_t *rx, int n)
+{
+    for (int i = 0; i < n; i++) {
+        bool bad = false;
+        if (proto_parser_feed(parser, rx[i], &bad)) {
+            s_link = link;
+            dispatch(&parser->frame);
+        } else if (bad) {
+            s_link = link;
+            reply_error("checksum", 0);
+        }
+    }
+}
+
 void app_main(void)
 {
     ESP_ERROR_CHECK(uart_driver_install(HOST_UART, UART_RX_BUF, 0, 0, NULL, 0));
@@ -214,16 +250,14 @@ void app_main(void)
     proto_parser_reset(&s_parser);
     reply("@BOOT s3_context_bench");
 
+    static proto_parser_t usb_parser;
+    proto_parser_reset(&usb_parser);
+    usb_serial_jtag_driver_config_t usb_cfg = {.tx_buffer_size = 4096, .rx_buffer_size = UART_RX_BUF};
+    ESP_ERROR_CHECK(usb_serial_jtag_driver_install(&usb_cfg));
+
     static uint8_t rx[512];
     while (true) {
-        int n = uart_read_bytes(HOST_UART, rx, sizeof(rx), pdMS_TO_TICKS(50));
-        for (int i = 0; i < n; i++) {
-            bool bad = false;
-            if (proto_parser_feed(&s_parser, rx[i], &bad)) {
-                dispatch(&s_parser.frame);
-            } else if (bad) {
-                reply_error("checksum", 0);
-            }
-        }
+        poll_link(LINK_UART, &s_parser, rx, uart_read_bytes(HOST_UART, rx, sizeof(rx), pdMS_TO_TICKS(5)));
+        poll_link(LINK_USB, &usb_parser, rx, usb_serial_jtag_read_bytes(rx, sizeof(rx), pdMS_TO_TICKS(5)));
     }
 }

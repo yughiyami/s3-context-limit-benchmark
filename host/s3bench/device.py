@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 import serial
+from serial.tools import list_ports
 
 from . import protocol as proto
 
@@ -15,8 +16,22 @@ PCM_CHUNK_SAMPLES = 1024
 MAX_CHUNKS_IN_FLIGHT = 6
 
 
+# ESP32-S3 links, in order of preference: the CH343 UART bridge, then native USB-Serial-JTAG
+# (the native port flashes fine but its app-side reads were not verified on Windows yet).
+S3_USB_IDS = ((0x1A86, 0x55D3), (0x303A, 0x1001))
+
+
 class DeviceError(RuntimeError):
     pass
+
+
+def find_port() -> str:
+    ports = list(list_ports.comports())
+    for vid, pid in S3_USB_IDS:
+        for p in ports:
+            if (p.vid, p.pid) == (vid, pid):
+                return p.device
+    raise DeviceError(f"no ESP32-S3 found; ports: {[p.device for p in ports]}")
 
 
 @dataclass
@@ -28,9 +43,9 @@ class RunResult:
 
 
 class Device:
-    def __init__(self, port: str, baud: int = 921600, timeout: float = 5.0):
+    def __init__(self, port: str = "auto", baud: int = 921600, timeout: float = 5.0):
         ser = serial.Serial()
-        ser.port = port
+        ser.port = find_port() if port == "auto" else port
         ser.baudrate = baud
         ser.timeout = timeout
         # Keep EN/IO0 released so opening the port does not reset or enter the bootloader.
