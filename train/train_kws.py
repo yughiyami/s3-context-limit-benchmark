@@ -22,6 +22,7 @@ from features import DIMS, WINDOW_SAMPLES, compute
 from models import DSCNN
 
 UNK = "<unk>"
+CLEAN_SHARE = 0.3  # fraction of training windows left without additive noise
 
 
 def disable_power_throttling() -> None:
@@ -81,6 +82,11 @@ def augment(pcm: torch.Tensor, rng: np.random.Generator) -> torch.Tensor:
     power = out.pow(2).mean(1, keepdim=True).clamp_min(1.0)
     snr_db = torch.from_numpy(rng.uniform(10, 40, (b, 1))).float()
     noise = torch.randn_like(out) * torch.sqrt(power / 10 ** (snr_db / 10))
+    # Keep a share of examples noise-free: evaluation windows are zero-padded, and log-mel maps
+    # digital silence to a constant floor the model must also see during training. Without
+    # this, log-mel test accuracy at 300 words was 60% clean vs 84% with light noise.
+    clean = torch.from_numpy(rng.random((b, 1)) < CLEAN_SHARE)
+    noise = torch.where(clean, torch.zeros(()), noise)
     return (out + noise).clamp(-32768, 32767)
 
 
