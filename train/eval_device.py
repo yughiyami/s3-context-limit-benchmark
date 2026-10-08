@@ -13,7 +13,7 @@ import time
 
 import numpy as np
 
-from data import REPO, load_segments, vocabulary
+from data import REPO, corpus, load_segments, vocabulary
 from train_kws import UNK, class_index, place
 
 sys.path.insert(0, str(REPO / "host"))
@@ -39,22 +39,23 @@ def main() -> None:
     p.add_argument("--only", nargs="*", help="model names from models/packed_index.json")
     args = p.parse_args()
 
-    index = {int(k): v for k, v in json.loads((REPO / "models" / "packed_index.json").read_text()).items()}
+    models_dir = REPO / "models" if corpus() == "v1" else REPO / "models" / corpus()
+    index = {int(k): v for k, v in json.loads((models_dir / "packed_index.json").read_text()).items()}
     seg = load_segments()
     vocab = vocabulary()
     test_ids = np.array([i for i in range(len(seg)) if seg.splits[i] == "test"])[:args.n]
     windows = place(seg, test_ids, None).numpy().astype(np.int16)
 
     (REPO / "results" / "raw").mkdir(parents=True, exist_ok=True)
-    out = REPO / "results" / "device_kws.json"
+    out = REPO / "results" / ("device_kws.json" if corpus() == "v1" else f"device_kws_{corpus()}.json")
     # --only re-runs a subset and merges it into the existing summary.
     summary = json.loads(out.read_text(encoding="utf-8")) if args.only and out.exists() else {}
-    with Device(args.port) as dev, open(REPO / "results" / "raw" / "device_kws.jsonl", "a" if args.only else "w", encoding="utf-8") as raw:
+    with Device(args.port) as dev, open(REPO / "results" / "raw" / out.with_suffix(".jsonl").name, "a" if args.only else "w", encoding="utf-8") as raw:
         for model_idx, name in index.items():
             if args.only and name not in args.only:
                 continue
             model_dir, precision = name.split("@")
-            metrics = json.loads((REPO / "models" / model_dir / "metrics.json").read_text(encoding="utf-8"))
+            metrics = json.loads((models_dir / model_dir / "metrics.json").read_text(encoding="utf-8"))
             classes, labels = class_index(seg.words, metrics["tier"], vocab)
             unk = classes.index(UNK) if UNK in classes else -1
             gold = labels[test_ids]

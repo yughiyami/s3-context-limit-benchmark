@@ -10,6 +10,7 @@ Two segment kinds:
 
 import hashlib
 import json
+import os
 import sys
 import wave
 from dataclasses import dataclass
@@ -23,7 +24,19 @@ from build_text_corpus import tokenize  # noqa: E402
 
 SAMPLE_RATE = 16000
 TEST_PERCENT = 20
-CACHE = REPO / "data" / "segments.npz"
+
+
+def corpus() -> str:
+    """Corpus version from S3B_CORPUS (v1: TTS sentences; v2: + two-person dialogues).
+
+    An environment variable rather than a module global, so DataLoader worker processes
+    (spawned on Windows) see the same choice as the parent.
+    """
+    return os.environ.get("S3B_CORPUS", "v1")
+
+
+def cache_path():
+    return REPO / "data" / ("segments.npz" if corpus() == "v1" else f"segments_{corpus()}.npz")
 
 
 @dataclass
@@ -90,6 +103,26 @@ def build_segments() -> Segments:
     margin = int(0.03 * SAMPLE_RATE)
     stats = {"context_ok": 0, "context_skipped": 0}
 
+    def add_context(x, cue_path, split, utt_id, voice):
+        """Cuts one segment per word, from its start cue to the next word's start cue."""
+        cues = read_cues(cue_path)
+        _, speech_end = speech_bounds(x)
+        for i, (start, text) in enumerate(cues):
+            toks = tokenize(text)
+            a = int(start * SAMPLE_RATE)
+            b = int(cues[i + 1][0] * SAMPLE_RATE) if i + 1 < len(cues) else speech_end
+            if len(toks) != 1 or b - a < int(0.05 * SAMPLE_RATE):
+                stats["context_skipped"] += 1
+                continue
+            pieces.append(x[a:b + margin])
+            words.append(toks[0]); kinds.append("context"); splits.append(split)
+            utt_ids.append(utt_id); voices.append(voice)
+            stats["context_ok"] += 1
+
+    if corpus() == "v2":  # isolated words for the whole v2 vocabulary, v1 sentences reused below
+        word_rows = [json.loads(l) for l in (REPO / "data" / "tts" / "words_v2" / "manifest.jsonl").read_text(encoding="utf-8").splitlines()]
+        manifest = [dict(r, kind="word") for r in word_rows] + [r for r in manifest if r["kind"] == "sentence"]
+
     for row in manifest:
         x = read_wav(REPO / row["path"])
         if row["kind"] == "word":
@@ -99,23 +132,15 @@ def build_segments() -> Segments:
             utt_ids.append(""); voices.append(row["voice"])
             continue
 
-        cues = read_cues(REPO / (row["path"] + ".words.tsv"))
-        _, speech_end = speech_bounds(x)
-        split = split_of(groups[row["utt_id"]])
-        for i, (start, text) in enumerate(cues):
-            toks = tokenize(text)
-            if len(toks) != 1:
-                stats["context_skipped"] += 1
-                continue
-            a = int(start * SAMPLE_RATE)
-            b = int(cues[i + 1][0] * SAMPLE_RATE) if i + 1 < len(cues) else speech_end
-            if b - a < int(0.05 * SAMPLE_RATE):
-                stats["context_skipped"] += 1
-                continue
-            pieces.append(x[a:b + margin])
-            words.append(toks[0]); kinds.append("context"); splits.append(split)
-            utt_ids.append(row["utt_id"]); voices.append(row["voice"])
-            stats["context_ok"] += 1
+        add_context(x, REPO / (row["path"] + ".words.tsv"), split_of(groups[row["utt_id"]]), row["utt_id"], row["voice"])
+
+    if corpus() == "v2":
+        dsplit = json.loads((REPO / "corpus" / "text" / "dialogue_split.json").read_text(encoding="utf-8"))
+        for line in (REPO / "data" / "tts" / "dialogues" / "manifest.jsonl").read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            key = f"{row['dialogue']}:r{row['rendition']}:{row['turn']:02d}"
+            add_context(read_wav(REPO / row["path"]), REPO / (row["path"] + ".words.tsv"),
+                        dsplit[row["dialogue"]], key, row["voice"])
 
     offsets = np.zeros(len(pieces) + 1, dtype=np.int64)
     offsets[1:] = np.cumsum([len(p) for p in pieces])
@@ -124,18 +149,20 @@ def build_segments() -> Segments:
 
 
 def load_segments(rebuild: bool = False) -> Segments:
-    if CACHE.exists() and not rebuild:
-        z = np.load(CACHE, allow_pickle=False)
+    cache = cache_path()
+    if cache.exists() and not rebuild:
+        z = np.load(cache, allow_pickle=False)
         meta = json.loads(str(z["meta"]))
         return Segments(z["audio"], z["offsets"], *(meta[k] for k in ("words", "kinds", "splits", "utt_ids", "voices")))
     seg = build_segments()
     meta = {"words": seg.words, "kinds": seg.kinds, "splits": seg.splits, "utt_ids": seg.utt_ids, "voices": seg.voices}
-    np.savez(CACHE, audio=seg.audio, offsets=seg.offsets, meta=np.array(json.dumps(meta, ensure_ascii=False)))
+    np.savez(cache, audio=seg.audio, offsets=seg.offsets, meta=np.array(json.dumps(meta, ensure_ascii=False)))
     return seg
 
 
 def vocabulary() -> list[str]:
-    lines = (REPO / "corpus" / "text" / "vocabulary.tsv").read_text(encoding="utf-8").splitlines()[1:]
+    name = "vocabulary.tsv" if corpus() == "v1" else f"vocabulary_{corpus()}.tsv"
+    lines = (REPO / "corpus" / "text" / name).read_text(encoding="utf-8").splitlines()[1:]
     return [l.split("\t")[1] for l in lines]
 
 

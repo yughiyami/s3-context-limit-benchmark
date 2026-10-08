@@ -17,19 +17,21 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from data import REPO, load_segments
+from data import REPO, corpus, load_segments
 from features import DIMS, N_FRAMES, compute
-from models import DSCNN
+from models import build
 from train_kws import UNK, class_index, place
 from data import vocabulary
 
-MODELS = REPO / "models"
+# v1 keeps its original layout (models/kws_*); later corpora live in models/<corpus>/<arch>_*.
+MODELS = REPO / "models" if corpus() == "v1" else REPO / "models" / corpus()
+MODEL_GLOB = "kws_*" if corpus() == "v1" else "*_t*"
 PACKER = REPO / "firmware" / "managed_components" / "espressif__esp-dl" / "fbs_loader" / "pack_espdl_models.py"
 
 
 def load(model_dir):
     ckpt = torch.load(model_dir / "model.pt", weights_only=False)
-    model = DSCNN(len(ckpt["classes"]), ckpt["mean"], ckpt["std"])
+    model = build(ckpt.get("arch", "dscnn"), len(ckpt["classes"]), ckpt["mean"], ckpt["std"], ckpt["mean"].numel())
     model.load_state_dict(ckpt["state"])
     return model.eval(), ckpt
 
@@ -111,7 +113,7 @@ def pack() -> None:
     stage = MODELS / "_pack"
     shutil.rmtree(stage, ignore_errors=True)
     stage.mkdir()
-    for f in MODELS.glob("kws_*/model_int*.espdl"):
+    for f in MODELS.glob(f"{MODEL_GLOB}/model_int*.espdl"):
         shutil.copy(f, stage / f"{f.parent.name}@{f.stem.split('_', 1)[1]}.espdl")
     out = MODELS / "packed.espdl"
     subprocess.run([sys.executable, str(PACKER), "-m", str(stage), "-o", str(out)], check=True,
@@ -129,7 +131,7 @@ def main() -> None:
     p.add_argument("--precision", choices=PRECISIONS, nargs="+", default=list(PRECISIONS))
     args = p.parse_args()
     if not args.pack_only:
-        dirs = [MODELS / n for n in args.only] if args.only else sorted(d.parent for d in MODELS.glob("kws_*/model.pt"))
+        dirs = [MODELS / n for n in args.only] if args.only else sorted(d.parent for d in MODELS.glob(f"{MODEL_GLOB}/model.pt"))
         for d in dirs:
             for precision in args.precision:
                 export(d, args.n_eval, precision)

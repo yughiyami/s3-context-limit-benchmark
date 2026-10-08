@@ -19,7 +19,8 @@ import torch.nn.functional as F
 
 from data import REPO, load_segments, vocabulary
 from features import DIMS, WINDOW_SAMPLES, compute
-from models import DSCNN
+from data import corpus
+from models import build
 
 UNK = "<unk>"
 CLEAN_SHARE = 0.3  # fraction of training windows left without additive noise
@@ -113,14 +114,22 @@ class BatchStream(torch.utils.data.IterableDataset):
             yield feats, torch.from_numpy(self.labels[ids])
 
 
+def feats_device(model):
+    return next(model.parameters()).device
+
+
+def to_device(feats, model):
+    dev = feats_device(model)
+    return feats.to(dev) if dev.type == "cuda" else feats.to(memory_format=torch.channels_last)
+
+
 def evaluate(model, feature, segments, ids, labels, unk_idx, batch=512) -> dict:
     model.eval()
     preds = []
     with torch.no_grad():
         for s in range(0, len(ids), batch):
             feats = compute(feature, place(segments, ids[s:s + batch], None)).unsqueeze(1)
-            feats = feats.to(memory_format=torch.channels_last)
-            preds.append(model(feats).argmax(1).numpy())
+            preds.append(model(to_device(feats, model)).argmax(1).cpu().numpy())
     pred = np.concatenate(preds)
     gold = labels[ids]
     in_vocab = gold != unk_idx
@@ -136,6 +145,7 @@ def evaluate(model, feature, segments, ids, labels, unk_idx, batch=512) -> dict:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--feature", choices=list(DIMS), required=True)
+    p.add_argument("--arch", choices=("dscnn", "tcresnet8", "bcresnet1"), default="dscnn")
     p.add_argument("--tier", type=int, required=True)
     p.add_argument("--epochs", type=int, default=15)
     p.add_argument("--steps", type=int, default=200)
@@ -144,7 +154,7 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=0)
     # 4 physical cores: model math on 4 threads, batch preparation in 2 single-thread workers.
     p.add_argument("--threads", type=int, default=4)
-    p.add_argument("--workers", type=int, default=2)
+    p.add_argument("--workers", type=int, default=3)
     args = p.parse_args()
 
     disable_power_throttling()
@@ -174,12 +184,18 @@ def main() -> None:
     stat_feats = compute(args.feature, place(seg, stat_ids, None))
     mean, std = stat_feats.mean((0, 1)), stat_feats.std((0, 1)).clamp_min(1e-3)
 
-    model = DSCNN(len(classes), mean, std).to(memory_format=torch.channels_last)  # ~2x faster depthwise on CPU
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    model = build(args.arch, len(classes), mean, std, DIMS[args.feature]).to(device)
+    if device == "cpu":
+        model = model.to(memory_format=torch.channels_last)  # ~2x faster depthwise convs on CPU
     opt = torch.optim.AdamW(model.parameters(), lr=3e-3, weight_decay=1e-4)
     total = args.epochs * args.steps
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: 0.5 * (1 + math.cos(math.pi * s / total)))
 
-    out_dir = REPO / "models" / f"kws_{args.feature}_t{tier}"
+    # v1 DS-CNN keeps its original layout; everything else is grouped by corpus version.
+    name = f"{args.arch}_{args.feature}_t{tier}"
+    out_dir = REPO / "models" / (f"kws_{args.feature}_t{tier}" if corpus() == "v1" and args.arch == "dscnn"
+                                 else f"{corpus()}/{name}")
     out_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     stream = iter(torch.utils.data.DataLoader(
@@ -190,8 +206,7 @@ def main() -> None:
         running = 0.0
         for _ in range(args.steps):
             feats, y = next(stream)
-            feats = feats.to(memory_format=torch.channels_last)
-            loss = F.cross_entropy(model(feats), y, label_smoothing=0.05)
+            loss = F.cross_entropy(model(to_device(feats, model)), y.to(feats_device(model)), label_smoothing=0.05)
             opt.zero_grad(); loss.backward(); opt.step(); sched.step()
             running += loss.item()
         print(f"epoch {epoch + 1:3d} loss={running / args.steps:.3f} {time.time() - t0:.0f}s", flush=True)
@@ -199,12 +214,13 @@ def main() -> None:
             ev = evaluate(model, args.feature, seg, test_ids, labels, unk_idx)
             print(f"epoch {epoch + 1:3d} loss={running / args.steps:.3f} test={ev} {time.time() - t0:.0f}s", flush=True)
 
-    metrics = {"feature": args.feature, "tier": tier, "classes": len(classes),
+    metrics = {"arch": args.arch, "corpus": corpus(), "feature": args.feature, "tier": tier, "classes": len(classes),
                "params": sum(p.numel() for p in model.parameters()),
                "train_seconds": round(time.time() - t0, 1),
                "test": evaluate(model, args.feature, seg, test_ids, labels, unk_idx)}
     model = model.to(memory_format=torch.contiguous_format)
-    torch.save({"state": model.state_dict(), "classes": classes, "feature": args.feature,
+    model = model.cpu()
+    torch.save({"state": model.state_dict(), "classes": classes, "feature": args.feature, "arch": args.arch,
                 "mean": mean, "std": std}, out_dir / "model.pt")
     (out_dir / "classes.txt").write_text("\n".join(classes) + "\n", encoding="utf-8")
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
