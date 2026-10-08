@@ -79,27 +79,28 @@ static esp_err_t run_kws(uint8_t index, const feature_out_t *f, asr_result_t *ou
     float scale = ldexpf(1.0f, o->get_exponent());
     float best = -INFINITY;
     int best_i = 0;
-    float logits[n];
-    for (int i = 0; i < n; i++) {
+    /* Logits are read straight from the output tensor: a stack copy of 4000+ floats would
+     * overflow the 16 KB main task stack. */
+    auto logit = [&](int i) -> float {
         switch (o->get_dtype()) {
         case dl::DATA_TYPE_INT8:
-            logits[i] = o->get_element_ptr<int8_t>()[i] * scale;
-            break;
+            return o->get_element_ptr<int8_t>()[i] * scale;
         case dl::DATA_TYPE_INT16:
-            logits[i] = o->get_element_ptr<int16_t>()[i] * scale;
-            break;
+            return o->get_element_ptr<int16_t>()[i] * scale;
         default:
-            logits[i] = o->get_element_ptr<float>()[i];
-            break;
+            return o->get_element_ptr<float>()[i];
         }
-        if (logits[i] > best) {
-            best = logits[i];
+    };
+    for (int i = 0; i < n; i++) {
+        float v = logit(i);
+        if (v > best) {
+            best = v;
             best_i = i;
         }
     }
     float denom = 0.0f;
     for (int i = 0; i < n; i++) {
-        denom += expf(logits[i] - best);
+        denom += expf(logit(i) - best);
     }
     out->cls = best_i;
     out->score = 1.0f / denom;

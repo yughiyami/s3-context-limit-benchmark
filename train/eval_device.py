@@ -61,8 +61,14 @@ def main() -> None:
             gold = labels[test_ids]
             preds, t_feat, t_asr, load_us, model_bytes, heap_min = [], [], [], 0, 0, []
             t0 = time.time()
-            for k, pcm in enumerate(windows):
-                m = run_with_retry(dev, pcm, metrics["feature"], k, model_idx)
+            try:
+                results = [run_with_retry(dev, pcm, metrics["feature"], k, model_idx) for k, pcm in enumerate(windows)]
+            except DeviceError as err:
+                print(f"{name} SKIPPED: {err}", flush=True)
+                summary[name] = {"feature": metrics["feature"], "tier": metrics["tier"], "error": str(err)}
+                out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+                continue
+            for k, m in enumerate(results):
                 preds.append(m["class"]); t_feat.append(m["t_feat_us"]); t_asr.append(m["t_asr_us"])
                 load_us = max(load_us, m["load_us"]); model_bytes = max(model_bytes, m["model_bytes"])
                 heap_min.append(m["heap_int_min"])
@@ -80,6 +86,7 @@ def main() -> None:
                 "heap_int_min": int(min(heap_min)), "wall_s": round(time.time() - t0, 1),
             }
             print(name, json.dumps(summary[name]), flush=True)
+            out.write_text(json.dumps(summary, indent=2), encoding="utf-8")  # keep partial results
     out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
 
