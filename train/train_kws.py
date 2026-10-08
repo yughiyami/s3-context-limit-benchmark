@@ -146,6 +146,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--feature", choices=list(DIMS), required=True)
     p.add_argument("--arch", choices=("dscnn", "tcresnet8", "bcresnet1"), default="dscnn")
+    p.add_argument("--suffix", default="", help="appended to the model directory (e.g. _e45 for longer runs)")
     p.add_argument("--tier", type=int, required=True)
     p.add_argument("--epochs", type=int, default=15)
     p.add_argument("--steps", type=int, default=200)
@@ -193,7 +194,7 @@ def main() -> None:
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: 0.5 * (1 + math.cos(math.pi * s / total)))
 
     # v1 DS-CNN keeps its original layout; everything else is grouped by corpus version.
-    name = f"{args.arch}_{args.feature}_t{tier}"
+    name = f"{args.arch}_{args.feature}_t{tier}{args.suffix}"
     out_dir = REPO / "models" / (f"kws_{args.feature}_t{tier}" if corpus() == "v1" and args.arch == "dscnn"
                                  else f"{corpus()}/{name}")
     out_dir.mkdir(parents=True, exist_ok=True)
