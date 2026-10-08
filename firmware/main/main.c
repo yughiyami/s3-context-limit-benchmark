@@ -49,7 +49,15 @@ static host_link_t s_link = LINK_UART;
 static void host_write(const char *buf, size_t len)
 {
     if (s_link == LINK_USB) {
-        usb_serial_jtag_write_bytes(buf, len, pdMS_TO_TICKS(1000));
+        /* The driver may accept only part of the buffer when its TX ring is full. */
+        while (len > 0) {
+            int n = usb_serial_jtag_write_bytes(buf, len, pdMS_TO_TICKS(1000));
+            if (n <= 0) {
+                break; /* host stopped reading; drop the rest rather than block forever */
+            }
+            buf += n;
+            len -= n;
+        }
     } else {
         uart_write_bytes(HOST_UART, buf, len);
     }

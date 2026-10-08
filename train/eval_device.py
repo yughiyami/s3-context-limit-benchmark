@@ -17,7 +17,19 @@ from data import REPO, load_segments, vocabulary
 from train_kws import UNK, class_index, place
 
 sys.path.insert(0, str(REPO / "host"))
-from s3bench.device import Device  # noqa: E402
+from s3bench.device import Device, DeviceError  # noqa: E402
+
+
+def run_with_retry(dev, pcm, feature, k, model_idx, attempts=3) -> dict:
+    """The native USB link occasionally drops a 64-byte packet; resend the window when it does."""
+    for attempt in range(attempts):
+        try:
+            return dev.run(pcm, feature, "kws", utt_id=k, model=model_idx).metrics
+        except (ValueError, KeyError, TimeoutError, DeviceError) as err:
+            print(f"  window {k} attempt {attempt + 1} failed: {err!r}", flush=True)
+            time.sleep(0.2)
+            dev.ser.reset_input_buffer()
+    raise DeviceError(f"window {k} failed {attempts} times")
 
 
 def main() -> None:
@@ -47,7 +59,7 @@ def main() -> None:
             preds, t_feat, t_asr, load_us, model_bytes, heap_min = [], [], [], 0, 0, []
             t0 = time.time()
             for k, pcm in enumerate(windows):
-                m = dev.run(pcm, metrics["feature"], "kws", utt_id=k, model=model_idx).metrics
+                m = run_with_retry(dev, pcm, metrics["feature"], k, model_idx)
                 preds.append(m["class"]); t_feat.append(m["t_feat_us"]); t_asr.append(m["t_asr_us"])
                 load_us = max(load_us, m["load_us"]); model_bytes = max(model_bytes, m["model_bytes"])
                 heap_min.append(m["heap_int_min"])

@@ -20,3 +20,19 @@ cd host && python -m s3bench selftest
 ```
 
 Corpus audio and raw run logs are not committed (see `.gitignore`).
+
+## Host links
+
+The firmware listens on both ports and answers on the one that sent the request:
+
+| Port | USB ID | Notes |
+|------|--------|-------|
+| UART (CH343 bridge) | `1A86:55D3` | 921600 baud, ~1 s per second of audio |
+| Native USB-Serial-JTAG | `303A:1001` | ~3.6x faster; occasionally drops a 64-byte packet in long bursts (evaluator retries the window) |
+
+After flashing over the native port the chip can stay in download mode (the RTS reset does
+not always leave the ROM bootloader). Kick it into the app with:
+
+```bash
+esptool --chip esp32s3 --port COM8 --before no-reset --after watchdog-reset chip-id
+```
