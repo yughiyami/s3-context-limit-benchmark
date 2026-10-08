@@ -54,16 +54,22 @@ static esp_err_t run_kws(uint8_t index, const feature_out_t *f, asr_result_t *ou
     out->model_bytes = s_model_bytes;
 
     dl::TensorBase *in = s_model->get_inputs().begin()->second;
-    if (in->get_dtype() != dl::DATA_TYPE_INT8 || in->get_size() != f->n_frames * f->n_dims) {
+    bool is_int16 = in->get_dtype() == dl::DATA_TYPE_INT16;
+    if ((!is_int16 && in->get_dtype() != dl::DATA_TYPE_INT8) || in->get_size() != f->n_frames * f->n_dims) {
         ESP_LOGE(TAG, "input mismatch: size %d vs %d x %d", in->get_size(), f->n_frames, f->n_dims);
         return ESP_ERR_INVALID_SIZE;
     }
     /* Input is (1, frames, dims, 1) in NHWC: same element order as the row-major features. */
-    int8_t *q = in->get_element_ptr<int8_t>();
     float inv_scale = ldexpf(1.0f, -in->get_exponent());
+    float lo = is_int16 ? -32768.0f : -128.0f;
+    float hi = is_int16 ? 32767.0f : 127.0f;
     for (int i = 0; i < in->get_size(); i++) {
-        float v = roundf(f->data[i] * inv_scale);
-        q[i] = (int8_t)(v > 127.0f ? 127.0f : (v < -128.0f ? -128.0f : v));
+        float v = fminf(hi, fmaxf(lo, roundf(f->data[i] * inv_scale)));
+        if (is_int16) {
+            in->get_element_ptr<int16_t>()[i] = (int16_t)v;
+        } else {
+            in->get_element_ptr<int8_t>()[i] = (int8_t)v;
+        }
     }
 
     s_model->run();

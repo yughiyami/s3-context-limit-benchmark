@@ -46,8 +46,10 @@ def main() -> None:
     windows = place(seg, test_ids, None).numpy().astype(np.int16)
 
     (REPO / "results" / "raw").mkdir(parents=True, exist_ok=True)
-    summary = {}
-    with Device(args.port) as dev, open(REPO / "results" / "raw" / "device_kws.jsonl", "w", encoding="utf-8") as raw:
+    out = REPO / "results" / "device_kws.json"
+    # --only re-runs a subset and merges it into the existing summary.
+    summary = json.loads(out.read_text(encoding="utf-8")) if args.only and out.exists() else {}
+    with Device(args.port) as dev, open(REPO / "results" / "raw" / "device_kws.jsonl", "a" if args.only else "w", encoding="utf-8") as raw:
         for model_idx, name in index.items():
             if args.only and name not in args.only:
                 continue
@@ -77,7 +79,7 @@ def main() -> None:
                 "heap_int_min": int(min(heap_min)), "wall_s": round(time.time() - t0, 1),
             }
             print(name, json.dumps(summary[name]), flush=True)
-    (REPO / "results" / "device_kws.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

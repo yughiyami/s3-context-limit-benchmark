@@ -9,6 +9,7 @@ and packs all models into models/packed.espdl plus models/packed_index.json (mod
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 
@@ -90,12 +91,34 @@ def export(model_dir, n_eval: int, precision: str = "int8") -> None:
           f"size={out_file.stat().st_size} B", flush=True)
 
 
+def packed_names(path) -> list[str]:
+    """Model names in the order they are stored in a PDL3 package (the on-device index order)."""
+    import struct
+
+    buf = path.read_bytes()
+    assert buf[:4] == b"PDL3", buf[:4]
+    (count,) = struct.unpack_from("<I", buf, 56)
+    names = []
+    for i in range(count):
+        _, name_off, name_len = struct.unpack_from("<III", buf, 60 + 12 * i)
+        names.append(buf[name_off:name_off + name_len].decode())
+    return names
+
+
 def pack() -> None:
-    files = sorted(MODELS.glob("kws_*/model_int*.espdl"))
-    index = {i: f"{f.parent.name}@{f.stem.split('_', 1)[1]}" for i, f in enumerate(files)}
-    subprocess.run([sys.executable, str(PACKER), "-m", *map(str, files), "-o", str(MODELS / "packed.espdl")], check=True)
+    # The esp-dl packer sorts input paths as strings ("t500\..." sorts before "t50\..." on
+    # Windows), so the index is read back from the package header instead of being assumed.
+    stage = MODELS / "_pack"
+    shutil.rmtree(stage, ignore_errors=True)
+    stage.mkdir()
+    for f in MODELS.glob("kws_*/model_int*.espdl"):
+        shutil.copy(f, stage / f"{f.parent.name}@{f.stem.split('_', 1)[1]}.espdl")
+    out = MODELS / "packed.espdl"
+    subprocess.run([sys.executable, str(PACKER), "-m", str(stage), "-o", str(out)], check=True,
+                   stdout=subprocess.DEVNULL)
+    index = {i: name.removesuffix(".espdl") for i, name in enumerate(packed_names(out))}
     (MODELS / "packed_index.json").write_text(json.dumps(index, indent=2), encoding="utf-8")
-    print(f"packed {len(files)} models -> {MODELS / 'packed.espdl'} ({(MODELS / 'packed.espdl').stat().st_size} B)")
+    print(f"packed {len(index)} models -> {out} ({out.stat().st_size} B)")
 
 
 def main() -> None:
