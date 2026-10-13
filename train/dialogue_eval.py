@@ -125,8 +125,72 @@ def recognize(model_dir: Path, seg, ids) -> list[str]:
     return out
 
 
+def recognize_int8(model_dir: Path, seg, ids) -> list[str]:
+    """Same int8 graph as the exported .espdl (equalized), simulated by esp-ppq."""
+    from esp_ppq.api import espdl_quantize_torch
+    from esp_ppq.api.setting import QuantizationSettingFactory
+    from esp_ppq.executor import TorchExecutor
+    from torch.utils.data import DataLoader
+
+    from export_espdl import load
+    from features import DIMS, N_FRAMES
+
+    model, ckpt = load(model_dir)
+    calib = torch.from_numpy(np.load(model_dir / "calib.npy"))
+    setting = QuantizationSettingFactory.espdl_setting()
+    setting.equalization = True
+    setting.equalization_setting.iterations = 10
+    setting.equalization_setting.value_threshold = 0.4
+    graph = espdl_quantize_torch(
+        model=model, espdl_export_file=str(model_dir / "_sim.espdl"), calib_dataloader=DataLoader(calib, batch_size=1),
+        calib_steps=len(calib), input_shape=[1, 1, N_FRAMES, DIMS[ckpt["feature"]]], target="esp32s3",
+        num_of_bits=8, setting=setting, device="cpu", error_report=False, verbose=0)
+    executor = TorchExecutor(graph=graph, device="cpu")
+    out = []
+    for s in range(0, len(ids), 512):
+        feats = compute(ckpt["feature"], place(seg, ids[s:s + 512], None)).unsqueeze(1)
+        out += [ckpt["classes"][int(executor.forward(inputs=row.unsqueeze(0))[0].argmax())] for row in feats]
+    for f in model_dir.glob("_sim.*"):
+        f.unlink()
+    return out
+
+
+def recognize_device(model_dir: Path, seg, ids, port: str) -> list[str]:
+    """Every word window runs through the ESP32-S3 (packed int8 model); cached per model."""
+    from eval_device import run_with_retry
+    from s3bench.device import Device
+
+    cache = REPO / "results" / "raw" / f"dialogue_device_{model_dir.name}.json"
+    done = json.loads(cache.read_text()) if cache.exists() else {}
+    index = {v: int(k) for k, v in json.loads((REPO / "models" / "v2" / "packed_index.json").read_text()).items()}
+    model_idx = index[f"{model_dir.name}@int8"]
+    ckpt = torch.load(model_dir / "model.pt", weights_only=False)
+    with Device(port) as dev:
+        for s in range(0, len(ids), 256):
+            todo = [k for k in range(s, min(s + 256, len(ids))) if str(k) not in done]
+            if not todo:
+                continue
+            pcm = place(seg, ids[todo], None).numpy().astype(np.int16)
+            for k, window in zip(todo, pcm):
+                done[str(k)] = run_with_retry(dev, window, ckpt["feature"], k, model_idx)["class"]
+            cache.write_text(json.dumps(done))
+            print(f"  device {model_dir.name}: {len(done)}/{len(ids)}", flush=True)
+    return [ckpt["classes"][done[str(k)]] for k in range(len(ids))]
+
+
 def main() -> None:
+    import argparse
+
+    p = argparse.ArgumentParser()
+    p.add_argument("--mode", choices=("float", "int8sim", "device"), default="float")
+    p.add_argument("--only", nargs="*", help="model directory names under models/v2")
+    p.add_argument("--port", default="auto")
+    args = p.parse_args()
     assert os.environ.get("S3B_CORPUS") == "v2", "run with S3B_CORPUS=v2"
+    sys.path.insert(0, str(REPO / "host"))
+    from train_kws import disable_power_throttling
+
+    disable_power_throttling()  # also blocks idle sleep: a suspend kills the serial link mid-run
     rng = np.random.default_rng(0)
     dialogues, split = load_dialogues()
     vocab = vocabulary()
@@ -145,7 +209,10 @@ def main() -> None:
     print("full:", json.dumps(results["full"]), flush=True)
 
     oracle_cache = {}
-    for model_dir in sorted(p.parent for p in (REPO / "models" / "v2").glob("*/model.pt")):
+    model_dirs = sorted(p.parent for p in (REPO / "models" / "v2").glob("*/model.pt"))
+    if args.only:
+        model_dirs = [d for d in model_dirs if d.name in args.only]
+    for model_dir in model_dirs:
         metrics = json.loads((model_dir / "metrics.json").read_text(encoding="utf-8"))
         tier = metrics["tier"]
         allowed = set(vocab[:tier])
@@ -156,7 +223,14 @@ def main() -> None:
         vec, clf, oracle = oracle_cache[tier]
 
         turns = defaultdict(list)
-        for key, word in zip(keys, recognize(model_dir, seg, ids)):
+        if args.mode == "float":
+            words = recognize(model_dir, seg, ids)
+        elif args.mode == "int8sim":
+            words = recognize_int8(model_dir, seg, ids)
+        else:
+            words = recognize_device(model_dir, seg, ids, args.port)
+        word_acc_dialogues = float(np.mean([w == seg.words[i] for w, i in zip(words, ids)]))
+        for key, word in zip(keys, words):
             turns[key].append(word)
 
         def recognized(d, r):
@@ -164,13 +238,18 @@ def main() -> None:
 
         asr = score(evaluate_condition(dialogues, split, vec, clf, recognized), rng)
         results["models"][model_dir.name] = {"arch": metrics["arch"], "feature": metrics["feature"], "tier": tier,
-                                             "word_acc": metrics["test"]["acc"], "oracle": oracle, "asr": asr}
-        print(f"{model_dir.name:26s} word_acc={metrics['test']['acc']:.3f} F1 oracle={oracle['f1']:.3f} "
+                                             "word_acc": metrics["test"]["acc"], "word_acc_test_dialogues": word_acc_dialogues,
+                                             "oracle": oracle, "asr": asr}
+        print(f"{model_dir.name:26s} dialogue_word_acc={word_acc_dialogues:.3f} F1 oracle={oracle['f1']:.3f} "
               f"asr={asr['f1']:.3f} [{asr['f1_ci95'][0]:.2f},{asr['f1_ci95'][1]:.2f}] "
               f"FA benign={asr['false_alarm_benign']:.2f} hard={asr['false_alarm_benign_hard']:.2f} "
               f"delay={asr['delay_median']}", flush=True)
 
-    out = REPO / "results" / "dialogue_eval.json"
+    out = REPO / "results" / ("dialogue_eval.json" if args.mode == "float" else f"dialogue_eval_{args.mode}.json")
+    if args.only and out.exists():  # merge partial runs
+        merged = json.loads(out.read_text(encoding="utf-8"))
+        merged["models"].update(results["models"])
+        results = merged
     out.write_text(json.dumps(results, indent=2), encoding="utf-8")
 
 
