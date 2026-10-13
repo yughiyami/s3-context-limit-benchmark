@@ -1,0 +1,47 @@
+{
+  "full": {
+    "f1": 0.9491525423728814,
+    "f1_ci95": [
+      0.8852301387137452,
+      1.0
+    ],
+    "recall": 1.0,
+    "false_alarm_benign": 0.0,
+    "false_alarm_benign_hard": 0.5,
+    "delay_median": 0.0,
+    "early_alarms": 4
+  },
+  "models": {
+    "tcresnet8_mfcc13_t4055_e45": {
+      "arch": "tcresnet8",
+      "feature": "mfcc13",
+      "tier": 4055,
+      "word_acc": 0.8275840162632615,
+      "word_acc_test_dialogues": 0.7935908606835125,
+      "oracle": {
+        "f1": 0.9491525423728814,
+        "f1_ci95": [
+          0.8846153846153846,
+          1.0
+        ],
+        "recall": 1.0,
+        "false_alarm_benign": 0.0,
+        "false_alarm_benign_hard": 0.5,
+        "delay_median": 0.0,
+        "early_alarms": 4
+      },
+      "asr": {
+        "f1": 0.9491525423728814,
+        "f1_ci95": [
+          0.8846153846153846,
+          1.0
+        ],
+        "recall": 1.0,
+        "false_alarm_benign": 0.0,
+        "false_alarm_benign_hard": 0.5,
+        "delay_median": 0.0,
+        "early_alarms": 1
+      }
+    }
+  }
+}
