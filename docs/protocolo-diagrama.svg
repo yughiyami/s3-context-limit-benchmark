@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2490" height="3080" viewBox="0 0 2490 3080" style="background:#fff">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e1e1e"/></marker></defs>
+<rect x="40" y="150" width="2400" height="330" rx="10" fill="none" stroke="#868e96" stroke-width="1" stroke-dasharray="8,6"/>
+<rect x="60" y="210" width="760" height="250" rx="10" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="840" y="210" width="510" height="118" rx="10" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1370" y="210" width="510" height="136.5" rx="10" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1900" y="210" width="510" height="118" rx="10" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="840" y="340" width="510" height="118" rx="10" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1370" y="340" width="510" height="118" rx="10" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1900" y="340" width="510" height="118" rx="10" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="40" y="500" width="2400" height="330" rx="10" fill="none" stroke="#868e96" stroke-width="1" stroke-dasharray="8,6"/>
+<rect x="60" y="570" width="360" height="190" rx="10" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="424" y1="665" x2="462" y2="665" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="466" y="570" width="360" height="190" rx="10" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="830" y1="665" x2="868" y2="665" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="872" y="570" width="360" height="190" rx="10" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="1236" y1="665" x2="1274" y2="665" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1278" y="570" width="360" height="190" rx="10" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="1642" y1="665" x2="1680" y2="665" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1684" y="570" width="360" height="190" rx="10" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="2048" y1="665" x2="2086" y2="665" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="2090" y="570" width="360" height="190" rx="10" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="40" y="850" width="2400" height="420" rx="10" fill="none" stroke="#868e96" stroke-width="1" stroke-dasharray="8,6"/>
+<rect x="60" y="915" width="455" height="160" rx="10" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="535" y="915" width="455" height="160" rx="10" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1010" y="915" width="455" height="160" rx="10" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1485" y="915" width="455" height="160" rx="10" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1960" y="915" width="455" height="160" rx="10" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="60" y="1090" width="455" height="160" rx="10" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="535" y="1090" width="455" height="160" rx="10" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1010" y="1090" width="455" height="160" rx="10" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1485" y="1090" width="455" height="160" rx="10" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1960" y="1090" width="455" height="160" rx="10" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="40" y="1290" width="1180" height="470" rx="10" fill="none" stroke="#868e96" stroke-width="1" stroke-dasharray="8,6"/>
+<rect x="60" y="1355" width="555" height="118" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="635" y="1355" width="555" height="118" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="60" y="1485" width="555" height="118" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="635" y="1485" width="555" height="118" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="60" y="1615" width="555" height="118" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="635" y="1615" width="555" height="118" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1260" y="1290" width="1180" height="470" rx="10" fill="none" stroke="#868e96" stroke-width="1" stroke-dasharray="8,6"/>
+<rect x="1280" y="1355" width="555" height="118" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1855" y="1355" width="555" height="118" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1280" y="1485" width="555" height="118" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1855" y="1485" width="555" height="118" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1280" y="1615" width="555" height="118" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1855" y="1615" width="555" height="118" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="40" y="1780" width="2400" height="420" rx="10" fill="none" stroke="#868e96" stroke-width="1" stroke-dasharray="8,6"/>
+<rect x="60" y="1845" width="770" height="330" rx="10" fill="#c3fae8" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="850" y="1845" width="770" height="330" rx="10" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1640" y="1845" width="770" height="330" rx="10" fill="#fcc2d7" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="40" y="2220" width="2400" height="470" rx="10" fill="none" stroke="#868e96" stroke-width="1" stroke-dasharray="8,6"/>
+<rect x="60" y="2285" width="360" height="240" rx="10" fill="#dbe4ff" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="424" y1="2405" x2="462" y2="2405" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="466" y="2285" width="360" height="240" rx="10" fill="#dbe4ff" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="830" y1="2405" x2="868" y2="2405" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="872" y="2285" width="360" height="240" rx="10" fill="#dbe4ff" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="1236" y1="2405" x2="1274" y2="2405" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1278" y="2285" width="360" height="240" rx="10" fill="#dbe4ff" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="1642" y1="2405" x2="1680" y2="2405" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1684" y="2285" width="360" height="240" rx="10" fill="#dbe4ff" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="2048" y1="2405" x2="2086" y2="2405" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="2090" y="2285" width="360" height="240" rx="10" fill="#dbe4ff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="60" y="2550" width="2360" height="110" rx="10" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8,6"/>
+<rect x="40" y="2710" width="2400" height="330" rx="10" fill="none" stroke="#868e96" stroke-width="1" stroke-dasharray="8,6"/>
+<rect x="60" y="2775" width="770" height="240" rx="10" fill="#e6fcf5" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="850" y="2775" width="770" height="240" rx="10" fill="#e6fcf5" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1640" y="2775" width="770" height="240" rx="10" fill="#e6fcf5" stroke="#1e1e1e" stroke-width="2"/>
+<text x="40" y="56.0" font-family="Helvetica, Arial" font-size="36" text-anchor="start" fill="#1e1e1e">PROTOCOLO DE INVESTIGACIÓN</text>
+<text x="40" y="92.0" font-family="Helvetica, Arial" font-size="20" text-anchor="start" fill="#1e1e1e">Transcripción del habla en tiempo real dentro de un microcontrolador ESP32-S3 para detectar a tiempo el contexto de</text>
+<text x="40" y="117.0" font-family="Helvetica, Arial" font-size="20" text-anchor="start" fill="#1e1e1e">fraude en llamadas telefónicas en español</text>
+<text x="60" y="188.0" font-family="Helvetica, Arial" font-size="24" text-anchor="start" fill="#343a40">1. Qué se va a hacer</text>
+<text x="440.0" y="291.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">OBJETIVO GENERAL</text>
+<text x="440.0" y="311.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="440.0" y="331.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Determinar qué combinación de extracción de características acústicas, modelo de</text>
+<text x="440.0" y="351.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">reconocimiento automático del habla y precisión numérica permite transcribir</text>
+<text x="440.0" y="371.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">español telefónico en tiempo real dentro del ESP32-S3, y cuánta capacidad de</text>
+<text x="440.0" y="391.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">detectar fraude se conserva frente a un reconocedor sin restricciones de cómputo.</text>
+<text x="1095.0" y="237.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">HIPÓTESIS 1</text>
+<text x="1095.0" y="255.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1095.0" y="274.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Un modelo de 4 a 7 millones de parámetros, en enteros de 8</text>
+<text x="1095.0" y="293.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">bits, transcribe más rápido que el tiempo real con menos</text>
+<text x="1095.0" y="312.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">de 25 por ciento de error de palabras en habla telefónica.</text>
+<text x="1625.0" y="237.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">HIPÓTESIS 2</text>
+<text x="1625.0" y="255.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1625.0" y="274.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">La normalización adaptativa de energía sobre el</text>
+<text x="1625.0" y="293.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">espectrograma Mel es la mejor extracción de</text>
+<text x="1625.0" y="312.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">características; el canal telefónico pesa más que la</text>
+<text x="1625.0" y="330.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">extracción elegida.</text>
+<text x="2155.0" y="246.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">HIPÓTESIS 3</text>
+<text x="2155.0" y="265.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="2155.0" y="284.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Cuantizar durante el entrenamiento pierde como máximo 1</text>
+<text x="2155.0" y="302.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">punto de error de palabras.</text>
+<text x="1095.0" y="376.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">HIPÓTESIS 4</text>
+<text x="1095.0" y="395.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1095.0" y="414.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">La detección de fraude se mantiene mientras el error de</text>
+<text x="1095.0" y="432.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">palabras sea menor a 30 por ciento.</text>
+<text x="1625.0" y="367.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">HIPÓTESIS 5</text>
+<text x="1625.0" y="385.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1625.0" y="404.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">El fraude se detecta como máximo un turno después de que</text>
+<text x="1625.0" y="423.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">aparece, con menos de 5 por ciento de falsas alarmas en</text>
+<text x="1625.0" y="442.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">llamadas legítimas.</text>
+<text x="2155.0" y="376.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">HIPÓTESIS 6</text>
+<text x="2155.0" y="395.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="2155.0" y="414.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">La voz sintética sobrestima el rendimiento: se mide la</text>
+<text x="2155.0" y="432.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">diferencia contra voz humana.</text>
+<text x="60" y="538.0" font-family="Helvetica, Arial" font-size="24" text-anchor="start" fill="#343a40">2. Cómo funciona el sistema que se evalúa</text>
+<text x="240.0" y="641.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">LLAMADA TELEFÓNICA</text>
+<text x="240.0" y="661.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="240.0" y="681.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Audio de cada turno a 8 kilohercios,</text>
+<text x="240.0" y="701.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">con códec telefónico simulado</text>
+<text x="646.0" y="631.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">COMPUTADORA</text>
+<text x="646.0" y="651.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="646.0" y="671.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Envía el audio al microcontrolador por</text>
+<text x="646.0" y="691.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">cable USB, siempre el mismo para todas</text>
+<text x="646.0" y="711.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">las pruebas</text>
+<text x="1052.0" y="631.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">ESP32-S3: CARACTERÍSTICAS ACÚSTICAS</text>
+<text x="1052.0" y="651.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1052.0" y="671.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Espectrograma Mel, coeficientes</text>
+<text x="1052.0" y="691.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">cepstrales en escala Mel o Mel con</text>
+<text x="1052.0" y="711.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">normalización adaptativa de energía</text>
+<text x="1458.0" y="631.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">ESP32-S3: MODELO DE RECONOCIMIENTO</text>
+<text x="1458.0" y="651.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1458.0" y="671.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Red Conformer de vocabulario abierto</text>
+<text x="1458.0" y="691.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">que escribe fragmentos de palabras, en</text>
+<text x="1458.0" y="711.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">enteros de 8 o 4 bits</text>
+<text x="1864.0" y="631.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">ESP32-S3: DECODIFICADOR</text>
+<text x="1864.0" y="651.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1864.0" y="671.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Búsqueda por haz con modelo de</text>
+<text x="1864.0" y="691.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">lenguaje y sesgo hacia palabras de</text>
+<text x="1864.0" y="711.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">fraude (clave, código, transferencia)</text>
+<text x="2270.0" y="631.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">COMPUTADORA: DETECTOR DE FRAUDE</text>
+<text x="2270.0" y="651.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="2270.0" y="671.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Después de cada turno decide si hay</text>
+<text x="2270.0" y="691.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">fraude con todo lo dicho hasta ese</text>
+<text x="2270.0" y="711.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">momento; emite alerta y tiempo</text>
+<text x="60" y="796.0" font-family="Helvetica, Arial" font-size="16" text-anchor="start" fill="#495057">Verde: corre dentro del microcontrolador.   Gris: corre en la computadora (el detector puede pasar al microcontrolador en una fase opcional).</text>
+<text x="60" y="888.0" font-family="Helvetica, Arial" font-size="24" text-anchor="start" fill="#343a40">3. Tecnologías y cómo se usan</text>
+<text x="287.5" y="953.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">ESP32-S3</text>
+<text x="287.5" y="972.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="287.5" y="991.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Microcontrolador de dos núcleos a 240 megahercios,</text>
+<text x="287.5" y="1010.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">16 megabytes de memoria flash y 8 megabytes de</text>
+<text x="287.5" y="1028.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">memoria externa. Ejecuta las características, el</text>
+<text x="287.5" y="1047.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">modelo y el decodificador.</text>
+<text x="762.5" y="963.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">ESP-IDF</text>
+<text x="762.5" y="981.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="762.5" y="1000.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Entorno de desarrollo de Espressif. Con él se</text>
+<text x="762.5" y="1019.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">programa el firmware de banco de pruebas en lenguaje</text>
+<text x="762.5" y="1038.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">C y C++.</text>
+<text x="1237.5" y="953.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">ESP-DL Y RUTINAS PROPIAS</text>
+<text x="1237.5" y="972.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1237.5" y="991.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Motor de inferencia de redes neuronales de</text>
+<text x="1237.5" y="1010.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Espressif. Ejecuta el modelo cuantizado; donde no</text>
+<text x="1237.5" y="1028.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">alcance se usan rutinas propias, como en el trabajo</text>
+<text x="1237.5" y="1047.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Oído.</text>
+<text x="1712.5" y="963.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">ESP-PPQ</text>
+<text x="1712.5" y="981.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1712.5" y="1000.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Cuantizador de Espressif. Convierte el modelo</text>
+<text x="1712.5" y="1019.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">entrenado a enteros de 8 o 16 bits y genera el</text>
+<text x="1712.5" y="1038.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">archivo que se graba en la memoria flash.</text>
+<text x="2187.5" y="953.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">PYTORCH Y NVIDIA NEMO</text>
+<text x="2187.5" y="972.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="2187.5" y="991.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Bibliotecas de aprendizaje profundo en la</text>
+<text x="2187.5" y="1010.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">computadora. Sirven para ajustar el modelo</text>
+<text x="2187.5" y="1028.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">preentrenado a 8 kilohercios, reducirlo y</text>
+<text x="2187.5" y="1047.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">cuantizarlo durante el entrenamiento.</text>
+<text x="287.5" y="1138.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">CLIENTE EN PYTHON</text>
+<text x="287.5" y="1156.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="287.5" y="1175.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Programa de la computadora que envía el audio por el</text>
+<text x="287.5" y="1194.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">puerto serie, recibe el texto y mide tiempos y</text>
+<text x="287.5" y="1213.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">memoria.</text>
+<text x="762.5" y="1138.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">ELEVENLABS</text>
+<text x="762.5" y="1156.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="762.5" y="1175.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Servicio de voz sintética con muchas voces y acentos</text>
+<text x="762.5" y="1194.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">del español. Genera las llamadas del nivel B, con</text>
+<text x="762.5" y="1213.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">voces de prueba distintas de las de entrenamiento.</text>
+<text x="1237.5" y="1138.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">COMMON VOICE Y MULTILINGUAL LIBRISPEECH</text>
+<text x="1237.5" y="1156.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1237.5" y="1175.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Corpus públicos con miles de hablantes humanos en</text>
+<text x="1237.5" y="1194.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">español. Se usan para entrenar y para medir el error</text>
+<text x="1237.5" y="1213.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">de transcripción en el nivel A.</text>
+<text x="1712.5" y="1138.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">SCIKIT-LEARN</text>
+<text x="1712.5" y="1156.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1712.5" y="1175.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Biblioteca de aprendizaje automático. Implementa el</text>
+<text x="1712.5" y="1194.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">detector de fraude por turnos y los intervalos de</text>
+<text x="1712.5" y="1213.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">confianza por remuestreo.</text>
+<text x="2187.5" y="1147.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">GIT Y GITHUB</text>
+<text x="2187.5" y="1166.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="2187.5" y="1185.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Control de versiones del código, los resultados y el</text>
+<text x="2187.5" y="1203.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">protocolo, en un repositorio privado.</text>
+<text x="60" y="1328.0" font-family="Helvetica, Arial" font-size="24" text-anchor="start" fill="#343a40">4. Qué se va a probar (lo que se cambia)</text>
+<text x="337.5" y="1400.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">TAMAÑO DEL MODELO</text>
+<text x="337.5" y="1419.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="337.5" y="1438.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">13 millones de parámetros (línea base), 7 millones y 4 millones</text>
+<text x="912.5" y="1391.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">EXTRACCIÓN DE CARACTERÍSTICAS</text>
+<text x="912.5" y="1410.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="912.5" y="1429.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Espectrograma Mel, coeficientes cepstrales en escala Mel y Mel</text>
+<text x="912.5" y="1447.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">con normalización adaptativa de energía</text>
+<text x="337.5" y="1512.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">PRECISIÓN NUMÉRICA</text>
+<text x="337.5" y="1530.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="337.5" y="1549.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Punto flotante de 32 bits, enteros de 8 bits después de</text>
+<text x="337.5" y="1568.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">entrenar, enteros de 8 bits durante el entrenamiento y enteros</text>
+<text x="337.5" y="1587.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">de 4 bits</text>
+<text x="912.5" y="1521.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">MODO DE PROCESAMIENTO</text>
+<text x="912.5" y="1540.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="912.5" y="1559.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Frase completa o en fragmentos continuos (transmisión en tiempo</text>
+<text x="912.5" y="1577.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">real)</text>
+<text x="337.5" y="1651.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">CANAL</text>
+<text x="337.5" y="1670.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="337.5" y="1689.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Audio limpio de 16 kilohercios frente a audio telefónico de 8</text>
+<text x="337.5" y="1707.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">kilohercios con códec</text>
+<text x="912.5" y="1651.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">DECODIFICACIÓN</text>
+<text x="912.5" y="1670.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="912.5" y="1689.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Directa, con modelo de lenguaje, o con sesgo hacia palabras de</text>
+<text x="912.5" y="1707.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">fraude</text>
+<text x="1280" y="1328.0" font-family="Helvetica, Arial" font-size="24" text-anchor="start" fill="#343a40">5. Cómo se mide (lo que se observa)</text>
+<text x="1557.5" y="1391.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">CALIDAD DE LA TRANSCRIPCIÓN</text>
+<text x="1557.5" y="1410.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1557.5" y="1429.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Tasa de error de palabras y tasa de error de caracteres, con</text>
+<text x="1557.5" y="1447.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">intervalos de confianza de 95 por ciento</text>
+<text x="2132.5" y="1391.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">VELOCIDAD</text>
+<text x="2132.5" y="1410.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="2132.5" y="1429.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Factor de tiempo real medido en la placa: si es menor a 1,</text>
+<text x="2132.5" y="1447.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">transcribe más rápido de lo que se habla</text>
+<text x="1557.5" y="1521.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">LATENCIA Y MEMORIA</text>
+<text x="1557.5" y="1540.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1557.5" y="1559.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Tiempo hasta el texto final de cada turno; memoria interna,</text>
+<text x="1557.5" y="1577.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">memoria externa y memoria flash usadas</text>
+<text x="2132.5" y="1521.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">DETECCIÓN DE FRAUDE</text>
+<text x="2132.5" y="1540.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="2132.5" y="1559.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Puntaje F1, precisión y exhaustividad por llamada, con</text>
+<text x="2132.5" y="1577.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">intervalos de confianza</text>
+<text x="1557.5" y="1660.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">DETECCIÓN TEMPRANA</text>
+<text x="1557.5" y="1679.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1557.5" y="1698.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Turnos y segundos desde la evidencia de fraude hasta la alerta</text>
+<text x="2132.5" y="1651.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">FALSAS ALARMAS</text>
+<text x="2132.5" y="1670.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="2132.5" y="1689.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Llamadas legítimas y llamadas legítimas difíciles marcadas como</text>
+<text x="2132.5" y="1707.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">fraude, por separado</text>
+<text x="60" y="1818.0" font-family="Helvetica, Arial" font-size="24" text-anchor="start" fill="#343a40">6. Niveles de evaluación: con qué voz se prueba cada cosa</text>
+<text x="445.0" y="1956.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">NIVEL A: VOZ HUMANA PÚBLICA</text>
+<text x="445.0" y="1976.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="445.0" y="1996.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Qué es: la parte de prueba de Common Voice y Multilingual LibriSpeech en español,</text>
+<text x="445.0" y="2016.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">miles de hablantes reales, convertida a canal telefónico.</text>
+<text x="445.0" y="2036.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Para qué: medir el error de transcripción con voces humanas y compararlo con la</text>
+<text x="445.0" y="2056.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">literatura.</text>
+<text x="445.0" y="2076.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Cuánto cuesta: no hay que grabar nada.</text>
+<text x="1235.0" y="1956.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">NIVEL B: VOZ SINTÉTICA DE MUCHAS VOCES</text>
+<text x="1235.0" y="1976.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1235.0" y="1996.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Qué es: los 200 guiones de llamadas generados con ElevenLabs, de 10 a 20 voces de</text>
+<text x="1235.0" y="2016.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">distintos acentos. Seis voces se reservan solo para la prueba.</text>
+<text x="1235.0" y="2036.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Para qué: medir la detección de fraude a gran escala (294 llamadas de prueba, 168 de</text>
+<text x="1235.0" y="2056.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">fraude).</text>
+<text x="1235.0" y="2076.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Cómo se reporta: siempre como condición sintética.</text>
+<text x="2025.0" y="1956.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">NIVEL C: VALIDACIÓN CON PERSONAS</text>
+<text x="2025.0" y="1976.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="2025.0" y="1996.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Qué es: 4 personas (2 parejas) leen los 49 guiones de prueba, con consentimiento</text>
+<text x="2025.0" y="2016.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">escrito.</text>
+<text x="2025.0" y="2036.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Para qué: comprobar que lo medido en el nivel B se sostiene con voz real (98</text>
+<text x="2025.0" y="2056.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">llamadas, 56 de fraude) y medir la diferencia entre voz sintética y humana.</text>
+<text x="2025.0" y="2076.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Cuánto cuesta: unas 6 horas por pareja.</text>
+<text x="60" y="2258.0" font-family="Helvetica, Arial" font-size="24" text-anchor="start" fill="#343a40">7. Fases y criterio para avanzar</text>
+<text x="240.0" y="2354.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">FASE 0: LÍNEA BASE</text>
+<text x="240.0" y="2373.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="240.0" y="2391.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Reproducir en el ESP32-S3 el reconocedor</text>
+<text x="240.0" y="2410.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Conformer de 13 millones de parámetros</text>
+<text x="240.0" y="2429.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">en español (trabajo Oído). Avanza si el</text>
+<text x="240.0" y="2448.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">error coincide con lo publicado y se</text>
+<text x="240.0" y="2466.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">mide la velocidad real.</text>
+<text x="646.0" y="2373.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">FASE 1: CANAL TELEFÓNICO</text>
+<text x="646.0" y="2391.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="646.0" y="2410.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Ajustar el modelo a 8 kilohercios con</text>
+<text x="646.0" y="2429.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">códecs simulados. Avanza si mejora el</text>
+<text x="646.0" y="2448.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">error frente al modelo sin ajustar.</text>
+<text x="1052.0" y="2363.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">FASE 2: TAMAÑO</text>
+<text x="1052.0" y="2382.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1052.0" y="2401.25" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Reducir el modelo a 7 y 4 millones de</text>
+<text x="1052.0" y="2420.0" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">parámetros. Avanza si al menos una</text>
+<text x="1052.0" y="2438.75" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">versión transcribe más rápido que el</text>
+<text x="1052.0" y="2457.5" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">tiempo real.</text>
+<text x="1458.0" y="2373.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">FASE 3: CARACTERÍSTICAS</text>
+<text x="1458.0" y="2391.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1458.0" y="2410.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Comparar las tres extracciones con el</text>
+<text x="1458.0" y="2429.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">modelo fijo. Avanza con un ranking con</text>
+<text x="1458.0" y="2448.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">intervalos de confianza.</text>
+<text x="1864.0" y="2373.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">FASE 4: PRECISIÓN NUMÉRICA</text>
+<text x="1864.0" y="2391.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1864.0" y="2410.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Comparar 32 bits, 8 bits y 4 bits.</text>
+<text x="1864.0" y="2429.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Avanza con la pérdida por cuantizar</text>
+<text x="1864.0" y="2448.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">medida.</text>
+<text x="2270.0" y="2373.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">FASE 5: FRAUDE DE PUNTA A PUNTA</text>
+<text x="2270.0" y="2391.875" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="2270.0" y="2410.625" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">Detección de fraude con el reconocedor</text>
+<text x="2270.0" y="2429.375" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">dentro del chip, en el nivel B y</text>
+<text x="2270.0" y="2448.125" font-family="Helvetica, Arial" font-size="15" text-anchor="middle" fill="#1e1e1e">validada en el nivel C.</text>
+<text x="1240.0" y="2590.125" font-family="Helvetica, Arial" font-size="17" text-anchor="middle" fill="#1e1e1e">EN PARALELO</text>
+<text x="1240.0" y="2611.375" font-family="Helvetica, Arial" font-size="17" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1240.0" y="2632.625" font-family="Helvetica, Arial" font-size="17" text-anchor="middle" fill="#1e1e1e">Desde ahora y al mismo tiempo que las fases 0 a 4: generar las voces sintéticas del nivel B y grabar a las 4 personas del nivel C. Las dos tareas son necesarias para la fase 5.</text>
+<text x="60" y="2748.0" font-family="Helvetica, Arial" font-size="24" text-anchor="start" fill="#343a40">8. Qué se reutiliza del trabajo hecho</text>
+<text x="445.0" y="2861.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">SE MANTIENE</text>
+<text x="445.0" y="2881.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="445.0" y="2901.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Firmware del banco de pruebas y protocolo entre computadora y microcontrolador;</text>
+<text x="445.0" y="2921.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">extracción de características validada; cadena de cuantización y exportación;</text>
+<text x="445.0" y="2941.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">evaluador de fraude por turnos; los 200 guiones con su turno de fraude marcado.</text>
+<text x="1235.0" y="2861.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">CAMBIA DE ROL</text>
+<text x="1235.0" y="2881.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="1235.0" y="2901.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Los clasificadores de palabras aisladas medidos en el chip quedan como estudio</text>
+<text x="1235.0" y="2921.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">preliminar y línea base económica. Las voces sintéticas actuales pasan a ser solo</text>
+<text x="1235.0" y="2941.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">voces de entrenamiento.</text>
+<text x="2025.0" y="2871.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">SE DESCARTA COMO EVIDENCIA</text>
+<text x="2025.0" y="2891.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e"></text>
+<text x="2025.0" y="2911.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">Probar con las mismas dos voces sintéticas del entrenamiento y con los límites de</text>
+<text x="2025.0" y="2931.0" font-family="Helvetica, Arial" font-size="16" text-anchor="middle" fill="#1e1e1e">cada palabra ya dados: no mide transcripción en tiempo real.</text>
+</svg>
