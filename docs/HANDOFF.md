@@ -6,7 +6,7 @@ Leer primero: `docs/protocolo-investigacion.md` (qué y cómo). Este archivo dic
 
 - El objetivo se reformuló: **ASR en streaming en el ESP32-S3** para detectar fraude, no clasificación de palabras. Ver el protocolo, §11.
 - **Fase F0 completada (2026-10-16), ver `results/f0/README.md`:** el error de palabras de Oído en español se reproduce a ±0.1 puntos (MLS 10.61%, FLEURS 11.33% con modelo de lenguaje) y el factor de tiempo real en nuestro S3 da 2.061× (publicado 2.06×).
-- **Próximo paso: fase F1**, adaptar el modelo a 8 kHz con códecs telefónicos.
+- **Próximo paso: fase F1**, adaptar el modelo al canal telefónico. Plan detallado en `docs/plan-f1-nube.md`: Kaggle para entrenar en segundo plano, Colab para desarrollo, checkpoints en un repositorio privado de Hugging Face Hub y reanudación automática. Primera tarea: T1, el importador `.tnm` → PyTorch (local).
 - **Estado de la placa:** el S3 tiene grabado el firmware de Oído. Para volver al banco de pruebas propio: `bash scripts/idf.sh -p COM9 -b 921600 flash` y regrabar un paquete de modelos.
 - **Oído:** clonado en `D:/proyectos/proyecto/third_party/oido` (GPLv3, fuera de este repo). Firmware compilado con ESP-IDF 5.5.1 (`~/esp/esp-idf-v5.5.1`). La evaluación en la computadora corre en WSL Debian con `~/oido-venv`.
 - **En paralelo** (protocolo v1.1, §7, tres niveles):
