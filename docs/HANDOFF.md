@@ -6,7 +6,10 @@ Leer primero: `docs/protocolo-investigacion.md` (qué y cómo). Este archivo dic
 
 - El objetivo se reformuló: **ASR en streaming en el ESP32-S3** para detectar fraude, no clasificación de palabras. Ver el protocolo, §11.
 - **Próximo paso: fase F0**, reproducir la línea base Conformer-CTC Small en español (Oído, arXiv 2610.13447) en la placa y medir RTF y WER.
-- **En paralelo:** organizar la grabación humana de `corpus/scripts/dialogues_v*.md` (protocolo, §7).
+- **En paralelo** (protocolo v1.1, §7, tres niveles):
+  - **Nivel B:** sintetizar los guiones con 10–20 voces multiacento (por ejemplo ElevenLabs), con voces de prueba disjuntas de las de entrenamiento y un manifiesto de voces. El pipeline base está en `corpus/synthesize_dialogues.py`.
+  - **Nivel C:** 4 hablantes (2 parejas) leen los 49 guiones de prueba (`corpus/text/dialogue_split.json`), con consentimiento escrito.
+  - **Nivel A:** no requiere grabar nada (test de Common Voice y MLS en español).
 - Investigación de soporte: `reports/Combinaciones KWS óptimas ESP32 S3.md` y `research_notes/`.
 
 ## Hardware y conexión
