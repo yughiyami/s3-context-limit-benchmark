@@ -8,7 +8,7 @@ Leer primero: `docs/protocolo-investigacion.md` (qué y cómo). Este archivo dic
 - **Fase F0 completada (2026-10-16), ver `results/f0/README.md`:** el error de palabras de Oído en español se reproduce a ±0.1 puntos (MLS 10.61%, FLEURS 11.33% con modelo de lenguaje) y el factor de tiempo real en nuestro S3 da 2.061× (publicado 2.06×).
 - **Próximo paso: fase F1**, adaptar el modelo a 8 kHz con códecs telefónicos.
 - **Estado de la placa:** el S3 tiene grabado el firmware de Oído. Para volver al banco de pruebas propio: `bash scripts/idf.sh -p COM9 -b 921600 flash` y regrabar un paquete de modelos.
-- **Oído:** clonado en `D:\proyectos\proyecto	hird_party\oido` (GPLv3, fuera de este repo). Firmware compilado con ESP-IDF 5.5.1 (`~/esp/esp-idf-v5.5.1`). La evaluación en la computadora corre en WSL Debian con `~/oido-venv`.
+- **Oído:** clonado en `D:/proyectos/proyecto/third_party/oido` (GPLv3, fuera de este repo). Firmware compilado con ESP-IDF 5.5.1 (`~/esp/esp-idf-v5.5.1`). La evaluación en la computadora corre en WSL Debian con `~/oido-venv`.
 - **En paralelo** (protocolo v1.1, §7, tres niveles):
   - **Nivel B:** sintetizar los guiones con 10–20 voces multiacento (por ejemplo ElevenLabs), con voces de prueba disjuntas de las de entrenamiento y un manifiesto de voces. El pipeline base está en `corpus/synthesize_dialogues.py`.
   - **Nivel C:** 4 hablantes (2 parejas) leen los 49 guiones de prueba (`corpus/text/dialogue_split.json`), con consentimiento escrito.
