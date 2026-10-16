@@ -1,0 +1,3 @@
+test_mls_400_tel.jsonl: WER 14.51% (sub 1410 del 570 ins 202) 400 utts 1.68h in 639s
+test_fleurs_400_tel.jsonl: WER 14.70% (sub 865 del 260 ins 104) 333 utts 1.11h in 612s
+{"test_mls_400_tel.jsonl": 14.507014161292467, "test_fleurs_400_tel.jsonl": 14.699198660447315}

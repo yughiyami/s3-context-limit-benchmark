@@ -15,6 +15,7 @@ re-exporting must reproduce the original file byte for byte; --verify checks exa
 """
 
 import argparse
+import os
 import shutil
 import struct
 import sys
@@ -23,7 +24,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-OIDO_TRAIN = Path(__file__).resolve().parents[2] / "third_party" / "oido" / "train"
+# OIDO_DIR overrides the location of the Oído checkout (Kaggle/Colab clone it next to the notebook).
+OIDO_TRAIN = Path(os.environ.get("OIDO_DIR", Path(__file__).resolve().parents[2] / "third_party" / "oido")) / "train"
 sys.path.insert(0, str(OIDO_TRAIN))
 
 
