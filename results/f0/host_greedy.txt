@@ -1,0 +1,3 @@
+test_mls_400.jsonl: WER 14.13% (sub 1464 del 404 ins 258) 400 utts 1.68h in 491s
+test_fleurs_400.jsonl: WER 16.92% (sub 1021 del 247 ins 147) 333 utts 1.11h in 278s
+{"test_mls_400.jsonl": 14.134698490791836, "test_fleurs_400.jsonl": 16.923812941035763}
