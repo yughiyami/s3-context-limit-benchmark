@@ -62,6 +62,8 @@ HOURS = "mls=70 cv=50 vox=20 fleurs=10"
 P_TEL = 0.7
 '''),
         code("!pip -q install imageio-ffmpeg soxr pyarrow huggingface_hub soundfile scipy"),
+        code("# Ubuntu's ffmpeg includes the GSM encoder; harmless if the install fails\n"
+             "!apt-get -qq update > /dev/null 2>&1 && apt-get -qq install -y ffmpeg > /dev/null 2>&1; which ffmpeg"),
         SECRETS,
         embed("make_telephone.py"),
         embed("build_subset.py"),

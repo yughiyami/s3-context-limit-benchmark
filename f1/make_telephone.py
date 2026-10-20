@@ -6,7 +6,7 @@ chain: 16 kHz -> 8 kHz -> telephone band-pass (300-3400 Hz) -> codec encode+deco
 Codecs (all present in the static ffmpeg shipped by `pip install imageio-ffmpeg`, which also runs on Kaggle/Colab):
   g711u, g711a          G.711 mu-law / A-law, 64 kbps
   amrnb                 AMR narrowband, 4.75-12.2 kbps (mobile networks)
-  gsm                   GSM full rate, 13 kbps
+  gsm                   GSM full rate, 13 kbps (G.723.1 at 6.3 kbps where no ffmpeg build has libgsm)
   opus                  Opus narrowband, 6-12 kbps (VoIP apps)
 One codec is reserved for testing only (TEST_ONLY), so the evaluation can measure generalization to an unseen codec.
 
@@ -27,16 +27,50 @@ SR, NB_SR = 16000, 8000
 AMR_RATES = (4750, 5150, 5900, 6700, 7400, 7950, 10200, 12200)
 TRAIN_CODECS = ("g711u", "g711a", "amrnb", "gsm", "opus")
 TEST_ONLY = ("opus8k_held_out",)  # Opus at exactly 8 kbps with the "audio" application: never used in training
+# Encoder each codec needs. The Linux build of imageio-ffmpeg lacks libgsm (the Windows build has it), so the
+# most complete ffmpeg available is chosen, and GSM falls back to G.723.1 (another telephony codec) if none has it.
+ENCODERS = {"g711u": "pcm_mulaw", "g711a": "pcm_alaw", "amrnb": "libopencore_amrnb", "gsm": "libgsm",
+            "opus": "libopus", "opus8k_held_out": "libopus", "g7231": "g723_1"}
+FALLBACK = {"gsm": "g7231"}
 _FFMPEG = None
+_AVAILABLE: set = set()
+
+
+def _encoders(exe: str) -> set:
+    try:
+        out = subprocess.run([exe, "-hide_banner", "-encoders"], capture_output=True, text=True, timeout=60).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return set()
+    return {l.split()[1] for l in out.splitlines() if len(l.split()) > 1 and len(l.split()[0]) == 6}
 
 
 def ffmpeg() -> str:
-    global _FFMPEG
+    """The ffmpeg binary (system or imageio-ffmpeg) that supports the most of the needed encoders."""
+    global _FFMPEG, _AVAILABLE
     if _FFMPEG is None:
+        import shutil
+
         import imageio_ffmpeg
 
-        _FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+        candidates = [c for c in (shutil.which("ffmpeg"), imageio_ffmpeg.get_ffmpeg_exe()) if c]
+        best = max(candidates, key=lambda c: len(set(ENCODERS.values()) & _encoders(c)))
+        _FFMPEG = best
+        _AVAILABLE = {codec for codec, enc in ENCODERS.items() if enc in _encoders(best)}
+        missing = sorted(set(TRAIN_CODECS) - _AVAILABLE)
+        note = f"; missing {missing} -> {[FALLBACK.get(m) for m in missing]}" if missing else ""
+        print(f"[make_telephone] ffmpeg: {best}; codecs: {sorted(_AVAILABLE)}{note}", flush=True)
     return _FFMPEG
+
+
+def resolve(codec: str) -> str:
+    """Codec actually used on this machine (GSM -> G.723.1 when no ffmpeg has libgsm)."""
+    ffmpeg()
+    if codec in _AVAILABLE:
+        return codec
+    alt = FALLBACK.get(codec)
+    if alt in _AVAILABLE:
+        return alt
+    raise RuntimeError(f"codec {codec} not available in {_FFMPEG}")
 
 
 def seed_for(key: str, salt: str = "train") -> int:
@@ -61,6 +95,8 @@ def codec_roundtrip(x8k: np.ndarray, codec: str, rate: int | None) -> np.ndarray
         enc, fmt = ["-c:a", "libopencore_amrnb", "-b:a", str(rate)], "amr"
     elif codec == "gsm":
         enc, fmt = ["-c:a", "libgsm"], "gsm"
+    elif codec == "g7231":
+        enc, fmt = ["-c:a", "g723_1", "-b:a", "6300"], "g723_1"
     elif codec in ("opus", "opus8k_held_out"):
         app = "voip" if codec == "opus" else "audio"
         enc, fmt = ["-c:a", "libopus", "-b:a", str(rate), "-application", app, "-vbr", "on"], "ogg"
@@ -76,7 +112,7 @@ def codec_roundtrip(x8k: np.ndarray, codec: str, rate: int | None) -> np.ndarray
 
 
 def draw_config(rng: np.random.Generator, codec: str | None = None) -> dict:
-    codec = codec or str(rng.choice(TRAIN_CODECS))
+    codec = resolve(codec or str(rng.choice(TRAIN_CODECS)))
     rate = None
     if codec == "amrnb":
         rate = int(rng.choice(AMR_RATES))
