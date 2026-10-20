@@ -1,0 +1,3530 @@
+[
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d004",
+  "file": "P1_d004_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d008",
+  "file": "P1_d008_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d012",
+  "file": "P1_d012_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d016",
+  "file": "P1_d016_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d020",
+  "file": "P1_d020_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d024",
+  "file": "P1_d024_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d028",
+  "file": "P1_d028_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d034",
+  "file": "P1_d034_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d038",
+  "file": "P1_d038_pasada1_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d044",
+  "file": "P1_d044_pasada1_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d046",
+  "file": "P1_d046_pasada1_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d050",
+  "file": "P1_d050_pasada1_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d053",
+  "file": "P1_d053_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d059",
+  "file": "P1_d059_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d065",
+  "file": "P1_d065_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d066",
+  "file": "P1_d066_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d072",
+  "file": "P1_d072_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d078",
+  "file": "P1_d078_pasada1_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d080",
+  "file": "P1_d080_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d083",
+  "file": "P1_d083_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d084",
+  "file": "P1_d084_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d091",
+  "file": "P1_d091_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d096",
+  "file": "P1_d096_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d097",
+  "file": "P1_d097_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d103",
+  "file": "P1_d103_pasada1_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d109",
+  "file": "P1_d109_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d113",
+  "file": "P1_d113_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d115",
+  "file": "P1_d115_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d116",
+  "file": "P1_d116_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d123",
+  "file": "P1_d123_pasada1_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d125",
+  "file": "P1_d125_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d132",
+  "file": "P1_d132_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d138",
+  "file": "P1_d138_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d139",
+  "file": "P1_d139_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d143",
+  "file": "P1_d143_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d146",
+  "file": "P1_d146_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d152",
+  "file": "P1_d152_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d153",
+  "file": "P1_d153_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d160",
+  "file": "P1_d160_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d164",
+  "file": "P1_d164_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d167",
+  "file": "P1_d167_pasada1_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d172",
+  "file": "P1_d172_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d174",
+  "file": "P1_d174_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d180",
+  "file": "P1_d180_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d181",
+  "file": "P1_d181_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d188",
+  "file": "P1_d188_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d192",
+  "file": "P1_d192_pasada1_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d195",
+  "file": "P1_d195_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d197",
+  "file": "P1_d197_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d004",
+  "file": "P2_d004_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d008",
+  "file": "P2_d008_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d012",
+  "file": "P2_d012_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d016",
+  "file": "P2_d016_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d020",
+  "file": "P2_d020_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d024",
+  "file": "P2_d024_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d028",
+  "file": "P2_d028_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d034",
+  "file": "P2_d034_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d038",
+  "file": "P2_d038_pasada1_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d044",
+  "file": "P2_d044_pasada1_rolB.wav",
+  "turns": 2
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d046",
+  "file": "P2_d046_pasada1_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d050",
+  "file": "P2_d050_pasada1_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d053",
+  "file": "P2_d053_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d059",
+  "file": "P2_d059_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d065",
+  "file": "P2_d065_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d066",
+  "file": "P2_d066_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d072",
+  "file": "P2_d072_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d078",
+  "file": "P2_d078_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d080",
+  "file": "P2_d080_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d083",
+  "file": "P2_d083_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d084",
+  "file": "P2_d084_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d091",
+  "file": "P2_d091_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d096",
+  "file": "P2_d096_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d097",
+  "file": "P2_d097_pasada1_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d103",
+  "file": "P2_d103_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d109",
+  "file": "P2_d109_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d113",
+  "file": "P2_d113_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d115",
+  "file": "P2_d115_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d116",
+  "file": "P2_d116_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d123",
+  "file": "P2_d123_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d125",
+  "file": "P2_d125_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d132",
+  "file": "P2_d132_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d138",
+  "file": "P2_d138_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d139",
+  "file": "P2_d139_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d143",
+  "file": "P2_d143_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d146",
+  "file": "P2_d146_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d152",
+  "file": "P2_d152_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d153",
+  "file": "P2_d153_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d160",
+  "file": "P2_d160_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d164",
+  "file": "P2_d164_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d167",
+  "file": "P2_d167_pasada1_rolB.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d172",
+  "file": "P2_d172_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d174",
+  "file": "P2_d174_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d180",
+  "file": "P2_d180_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d181",
+  "file": "P2_d181_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d188",
+  "file": "P2_d188_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d192",
+  "file": "P2_d192_pasada1_rolB.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d195",
+  "file": "P2_d195_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d197",
+  "file": "P2_d197_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d004",
+  "file": "P2_d004_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d008",
+  "file": "P2_d008_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d012",
+  "file": "P2_d012_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d016",
+  "file": "P2_d016_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d020",
+  "file": "P2_d020_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d024",
+  "file": "P2_d024_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d028",
+  "file": "P2_d028_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d034",
+  "file": "P2_d034_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d038",
+  "file": "P2_d038_pasada2_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d044",
+  "file": "P2_d044_pasada2_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d046",
+  "file": "P2_d046_pasada2_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d050",
+  "file": "P2_d050_pasada2_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d053",
+  "file": "P2_d053_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d059",
+  "file": "P2_d059_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d065",
+  "file": "P2_d065_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d066",
+  "file": "P2_d066_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d072",
+  "file": "P2_d072_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d078",
+  "file": "P2_d078_pasada2_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d080",
+  "file": "P2_d080_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d083",
+  "file": "P2_d083_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d084",
+  "file": "P2_d084_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d091",
+  "file": "P2_d091_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d096",
+  "file": "P2_d096_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d097",
+  "file": "P2_d097_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d103",
+  "file": "P2_d103_pasada2_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d109",
+  "file": "P2_d109_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d113",
+  "file": "P2_d113_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d115",
+  "file": "P2_d115_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d116",
+  "file": "P2_d116_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d123",
+  "file": "P2_d123_pasada2_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d125",
+  "file": "P2_d125_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d132",
+  "file": "P2_d132_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d138",
+  "file": "P2_d138_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d139",
+  "file": "P2_d139_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d143",
+  "file": "P2_d143_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d146",
+  "file": "P2_d146_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d152",
+  "file": "P2_d152_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d153",
+  "file": "P2_d153_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d160",
+  "file": "P2_d160_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d164",
+  "file": "P2_d164_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d167",
+  "file": "P2_d167_pasada2_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d172",
+  "file": "P2_d172_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d174",
+  "file": "P2_d174_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d180",
+  "file": "P2_d180_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d181",
+  "file": "P2_d181_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d188",
+  "file": "P2_d188_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d192",
+  "file": "P2_d192_pasada2_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d195",
+  "file": "P2_d195_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P2",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d197",
+  "file": "P2_d197_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d004",
+  "file": "P1_d004_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d008",
+  "file": "P1_d008_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d012",
+  "file": "P1_d012_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d016",
+  "file": "P1_d016_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d020",
+  "file": "P1_d020_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d024",
+  "file": "P1_d024_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d028",
+  "file": "P1_d028_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d034",
+  "file": "P1_d034_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d038",
+  "file": "P1_d038_pasada2_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d044",
+  "file": "P1_d044_pasada2_rolB.wav",
+  "turns": 2
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d046",
+  "file": "P1_d046_pasada2_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d050",
+  "file": "P1_d050_pasada2_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d053",
+  "file": "P1_d053_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d059",
+  "file": "P1_d059_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d065",
+  "file": "P1_d065_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d066",
+  "file": "P1_d066_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d072",
+  "file": "P1_d072_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d078",
+  "file": "P1_d078_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d080",
+  "file": "P1_d080_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d083",
+  "file": "P1_d083_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d084",
+  "file": "P1_d084_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d091",
+  "file": "P1_d091_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d096",
+  "file": "P1_d096_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d097",
+  "file": "P1_d097_pasada2_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d103",
+  "file": "P1_d103_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d109",
+  "file": "P1_d109_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d113",
+  "file": "P1_d113_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d115",
+  "file": "P1_d115_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d116",
+  "file": "P1_d116_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d123",
+  "file": "P1_d123_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d125",
+  "file": "P1_d125_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d132",
+  "file": "P1_d132_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d138",
+  "file": "P1_d138_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d139",
+  "file": "P1_d139_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d143",
+  "file": "P1_d143_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d146",
+  "file": "P1_d146_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d152",
+  "file": "P1_d152_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d153",
+  "file": "P1_d153_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d160",
+  "file": "P1_d160_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d164",
+  "file": "P1_d164_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d167",
+  "file": "P1_d167_pasada2_rolB.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d172",
+  "file": "P1_d172_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d174",
+  "file": "P1_d174_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d180",
+  "file": "P1_d180_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d181",
+  "file": "P1_d181_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d188",
+  "file": "P1_d188_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d192",
+  "file": "P1_d192_pasada2_rolB.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d195",
+  "file": "P1_d195_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja1",
+  "speaker": "P1",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d197",
+  "file": "P1_d197_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d004",
+  "file": "P3_d004_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d008",
+  "file": "P3_d008_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d012",
+  "file": "P3_d012_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d016",
+  "file": "P3_d016_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d020",
+  "file": "P3_d020_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d024",
+  "file": "P3_d024_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d028",
+  "file": "P3_d028_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d034",
+  "file": "P3_d034_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d038",
+  "file": "P3_d038_pasada1_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d044",
+  "file": "P3_d044_pasada1_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d046",
+  "file": "P3_d046_pasada1_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d050",
+  "file": "P3_d050_pasada1_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d053",
+  "file": "P3_d053_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d059",
+  "file": "P3_d059_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d065",
+  "file": "P3_d065_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d066",
+  "file": "P3_d066_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d072",
+  "file": "P3_d072_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d078",
+  "file": "P3_d078_pasada1_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d080",
+  "file": "P3_d080_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d083",
+  "file": "P3_d083_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d084",
+  "file": "P3_d084_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d091",
+  "file": "P3_d091_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d096",
+  "file": "P3_d096_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d097",
+  "file": "P3_d097_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d103",
+  "file": "P3_d103_pasada1_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d109",
+  "file": "P3_d109_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d113",
+  "file": "P3_d113_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d115",
+  "file": "P3_d115_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d116",
+  "file": "P3_d116_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d123",
+  "file": "P3_d123_pasada1_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d125",
+  "file": "P3_d125_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d132",
+  "file": "P3_d132_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d138",
+  "file": "P3_d138_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d139",
+  "file": "P3_d139_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d143",
+  "file": "P3_d143_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d146",
+  "file": "P3_d146_pasada1_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d152",
+  "file": "P3_d152_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d153",
+  "file": "P3_d153_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d160",
+  "file": "P3_d160_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d164",
+  "file": "P3_d164_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d167",
+  "file": "P3_d167_pasada1_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d172",
+  "file": "P3_d172_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d174",
+  "file": "P3_d174_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d180",
+  "file": "P3_d180_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d181",
+  "file": "P3_d181_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d188",
+  "file": "P3_d188_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d192",
+  "file": "P3_d192_pasada1_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d195",
+  "file": "P3_d195_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 1,
+  "role": "A",
+  "dialogue": "d197",
+  "file": "P3_d197_pasada1_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d004",
+  "file": "P4_d004_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d008",
+  "file": "P4_d008_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d012",
+  "file": "P4_d012_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d016",
+  "file": "P4_d016_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d020",
+  "file": "P4_d020_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d024",
+  "file": "P4_d024_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d028",
+  "file": "P4_d028_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d034",
+  "file": "P4_d034_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d038",
+  "file": "P4_d038_pasada1_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d044",
+  "file": "P4_d044_pasada1_rolB.wav",
+  "turns": 2
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d046",
+  "file": "P4_d046_pasada1_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d050",
+  "file": "P4_d050_pasada1_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d053",
+  "file": "P4_d053_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d059",
+  "file": "P4_d059_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d065",
+  "file": "P4_d065_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d066",
+  "file": "P4_d066_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d072",
+  "file": "P4_d072_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d078",
+  "file": "P4_d078_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d080",
+  "file": "P4_d080_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d083",
+  "file": "P4_d083_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d084",
+  "file": "P4_d084_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d091",
+  "file": "P4_d091_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d096",
+  "file": "P4_d096_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d097",
+  "file": "P4_d097_pasada1_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d103",
+  "file": "P4_d103_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d109",
+  "file": "P4_d109_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d113",
+  "file": "P4_d113_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d115",
+  "file": "P4_d115_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d116",
+  "file": "P4_d116_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d123",
+  "file": "P4_d123_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d125",
+  "file": "P4_d125_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d132",
+  "file": "P4_d132_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d138",
+  "file": "P4_d138_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d139",
+  "file": "P4_d139_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d143",
+  "file": "P4_d143_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d146",
+  "file": "P4_d146_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d152",
+  "file": "P4_d152_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d153",
+  "file": "P4_d153_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d160",
+  "file": "P4_d160_pasada1_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d164",
+  "file": "P4_d164_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d167",
+  "file": "P4_d167_pasada1_rolB.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d172",
+  "file": "P4_d172_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d174",
+  "file": "P4_d174_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d180",
+  "file": "P4_d180_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d181",
+  "file": "P4_d181_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d188",
+  "file": "P4_d188_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d192",
+  "file": "P4_d192_pasada1_rolB.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d195",
+  "file": "P4_d195_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 1,
+  "role": "B",
+  "dialogue": "d197",
+  "file": "P4_d197_pasada1_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d004",
+  "file": "P4_d004_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d008",
+  "file": "P4_d008_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d012",
+  "file": "P4_d012_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d016",
+  "file": "P4_d016_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d020",
+  "file": "P4_d020_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d024",
+  "file": "P4_d024_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d028",
+  "file": "P4_d028_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d034",
+  "file": "P4_d034_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d038",
+  "file": "P4_d038_pasada2_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d044",
+  "file": "P4_d044_pasada2_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d046",
+  "file": "P4_d046_pasada2_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d050",
+  "file": "P4_d050_pasada2_rolA.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d053",
+  "file": "P4_d053_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d059",
+  "file": "P4_d059_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d065",
+  "file": "P4_d065_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d066",
+  "file": "P4_d066_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d072",
+  "file": "P4_d072_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d078",
+  "file": "P4_d078_pasada2_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d080",
+  "file": "P4_d080_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d083",
+  "file": "P4_d083_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d084",
+  "file": "P4_d084_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d091",
+  "file": "P4_d091_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d096",
+  "file": "P4_d096_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d097",
+  "file": "P4_d097_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d103",
+  "file": "P4_d103_pasada2_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d109",
+  "file": "P4_d109_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d113",
+  "file": "P4_d113_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d115",
+  "file": "P4_d115_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d116",
+  "file": "P4_d116_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d123",
+  "file": "P4_d123_pasada2_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d125",
+  "file": "P4_d125_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d132",
+  "file": "P4_d132_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d138",
+  "file": "P4_d138_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d139",
+  "file": "P4_d139_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d143",
+  "file": "P4_d143_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d146",
+  "file": "P4_d146_pasada2_rolA.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d152",
+  "file": "P4_d152_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d153",
+  "file": "P4_d153_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d160",
+  "file": "P4_d160_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d164",
+  "file": "P4_d164_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d167",
+  "file": "P4_d167_pasada2_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d172",
+  "file": "P4_d172_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d174",
+  "file": "P4_d174_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d180",
+  "file": "P4_d180_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d181",
+  "file": "P4_d181_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d188",
+  "file": "P4_d188_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d192",
+  "file": "P4_d192_pasada2_rolA.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d195",
+  "file": "P4_d195_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P4",
+  "pass": 2,
+  "role": "A",
+  "dialogue": "d197",
+  "file": "P4_d197_pasada2_rolA.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d004",
+  "file": "P3_d004_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d008",
+  "file": "P3_d008_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d012",
+  "file": "P3_d012_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d016",
+  "file": "P3_d016_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d020",
+  "file": "P3_d020_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d024",
+  "file": "P3_d024_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d028",
+  "file": "P3_d028_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d034",
+  "file": "P3_d034_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d038",
+  "file": "P3_d038_pasada2_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d044",
+  "file": "P3_d044_pasada2_rolB.wav",
+  "turns": 2
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d046",
+  "file": "P3_d046_pasada2_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d050",
+  "file": "P3_d050_pasada2_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d053",
+  "file": "P3_d053_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d059",
+  "file": "P3_d059_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d065",
+  "file": "P3_d065_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d066",
+  "file": "P3_d066_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d072",
+  "file": "P3_d072_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d078",
+  "file": "P3_d078_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d080",
+  "file": "P3_d080_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d083",
+  "file": "P3_d083_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d084",
+  "file": "P3_d084_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d091",
+  "file": "P3_d091_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d096",
+  "file": "P3_d096_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d097",
+  "file": "P3_d097_pasada2_rolB.wav",
+  "turns": 3
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d103",
+  "file": "P3_d103_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d109",
+  "file": "P3_d109_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d113",
+  "file": "P3_d113_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d115",
+  "file": "P3_d115_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d116",
+  "file": "P3_d116_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d123",
+  "file": "P3_d123_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d125",
+  "file": "P3_d125_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d132",
+  "file": "P3_d132_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d138",
+  "file": "P3_d138_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d139",
+  "file": "P3_d139_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d143",
+  "file": "P3_d143_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d146",
+  "file": "P3_d146_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d152",
+  "file": "P3_d152_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d153",
+  "file": "P3_d153_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d160",
+  "file": "P3_d160_pasada2_rolB.wav",
+  "turns": 4
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d164",
+  "file": "P3_d164_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d167",
+  "file": "P3_d167_pasada2_rolB.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d172",
+  "file": "P3_d172_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d174",
+  "file": "P3_d174_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d180",
+  "file": "P3_d180_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d181",
+  "file": "P3_d181_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d188",
+  "file": "P3_d188_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d192",
+  "file": "P3_d192_pasada2_rolB.wav",
+  "turns": 6
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d195",
+  "file": "P3_d195_pasada2_rolB.wav",
+  "turns": 5
+ },
+ {
+  "pair": "pareja2",
+  "speaker": "P3",
+  "pass": 2,
+  "role": "B",
+  "dialogue": "d197",
+  "file": "P3_d197_pasada2_rolB.wav",
+  "turns": 5
+ }
+]
