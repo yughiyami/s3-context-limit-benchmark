@@ -25,9 +25,15 @@ BUILD = os.path.join(OIDO, "esp32", "firmware", "build_nemo16lm_file")
 IMAGES = os.path.join(OIDO, "esp32", "build_images", "nemo16lm_file_win")
 
 
-def esptool(port, *args):
-    subprocess.run([sys.executable, "-m", "esptool", "--chip", "esp32s3", "-p", port, "-b", "921600", *args], check=True,
-                   stdout=subprocess.DEVNULL)
+def esptool(port, *args, tries=4):
+    """Windows sometimes keeps the port locked for a moment after the previous capture closed it: retry."""
+    cmd = [sys.executable, "-m", "esptool", "--chip", "esp32s3", "-p", port, "-b", "921600", *args]
+    for attempt in range(tries):
+        if subprocess.run(cmd, stdout=subprocess.DEVNULL).returncode == 0:
+            return
+        print(f"esptool failed (attempt {attempt + 1}), retrying", flush=True)
+        time.sleep(3 + 3 * attempt)
+    raise subprocess.CalledProcessError(1, cmd)
 
 
 def boot(port):
@@ -64,9 +70,15 @@ def main():
     ap.add_argument("--clips", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--batch", type=float, default=22.0)
+    ap.add_argument("--no_lm", action="store_true", help="flash an empty LM partition: greedy decoding")
+    ap.add_argument("--limit", type=int, default=0, help="only the first N clips")
     a = ap.parse_args()
+    if a.no_lm:
+        a.lm = ""
 
     clips = json.load(open(a.clips, encoding="utf-8"))
+    if a.limit:
+        clips = clips[: a.limit]
     batches, cur, tot = [], [], 0.0
     for c in clips:
         if cur and tot + c["dur"] > a.batch:
