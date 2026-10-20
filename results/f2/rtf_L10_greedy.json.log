@@ -1,0 +1,561 @@
+
+===== batch 0 =====
+ SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : QIO
+I (43) boot.esp32s3: SPI Flash Size : 16MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 00080000
+I (80) boot:  3 model            Unknown data     01 40 00090000 00d60000
+I (87) boot:  4 lm               Unknown data     01 42 00df0000 00150000
+I (93) boot:  5 audio            Unknown data     01 41 00f40000 000c0000
+I (100) boot: End of partition table
+I (103) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0a9f0h ( 43504) map
+I (117) esp_image: segment 1: paddr=0001aa18 vaddr=3fc96700 size=02ec4h ( 11972) load
+I (120) esp_image: segment 2: paddr=0001d8e4 vaddr=40378000 size=02734h ( 10036) load
+I (128) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=27edch (163548) map
+I (157) esp_image: segment 4: paddr=00047f04 vaddr=4037a734 size=0bedch ( 48860) load
+I (167) esp_image: segment 5: paddr=00053de8 vaddr=50000000 size=00020h (    32) load
+I (173) boot: Loaded app from partition at offset 0x10000
+I (173) boot: Disabling RNG early entropy source...
+I (185) octal_psram: vendor id    : 0x0d (AP)
+I (185) octal_psram: dev id       : 0x02 (generation 3)
+I (185) octal_psram: density      : 0x03 (64 Mbit)
+I (187) octal_psram: good-die     : 0x01 (Pass)
+I (191) octal_psram: Latency      : 0x01 (Fixed)
+I (196) octal_psram: VCC          : 0x01 (3V)
+I (200) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (205) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (210) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (214) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (219) octal_psram: DriveStrength: 0x00 (1/1)
+I (224) MSPI Timing: PSRAM timing tuning index: 5
+I (228) esp_psram: Found 8MB PSRAM device
+I (232) esp_psram: Speed: 80MHz
+I (235) cpu_start: Multicore app
+I (523) esp_psram: SPI SRAM memory test OK
+I (532) cpu_start: Pro cpu start user code
+I (532) cpu_start: cpu freq: 240000000 Hz
+I (532) app_init: Application information:
+I (532) app_init: Project name:     tinyasr_fw
+I (536) app_init: App version:      a6e7ca1
+I (540) app_init: Compile time:     Oct 16 2026 05:17:28
+I (545) app_init: ELF file SHA256:  08c34b469...
+I (549) app_init: ESP-IDF:          v5.5.1
+I (553) efuse_init: Min chip rev:     v0.0
+I (557) efuse_init: Max chip rev:     v0.99 
+I (561) efuse_init: Chip rev:         v0.2
+I (565) heap_init: Initializing. RAM available for dynamic allocation:
+I (571) heap_init: At 3FCA17C0 len 00047F50 (287 KiB): RAM
+I (576) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (581) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (587) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (594) spi_flash: detected chip: boya
+I (597) spi_flash: flash io: qio
+I (600) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (606) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (613) main_task: Started on CPU0
+I (637) main_task: Calling app_main()
+CALIB 4M nops: cycles 4019785, time 16749 us
+I (654) tinyasr: model blob 9184992 bytes; free PSRAM 8386156, internal 278488
+I (899) tinyasr: NeMo conformer-ctc-small: 9095800 weight bytes, 3247024 moved to PSRAM | free PSRAM 4920728 internal 264184
+STREAM model: chunk/left defaults, stream ok
+UTT 0 | audio 9.72s | cycles 3219371092 | RTF 1.380 | wall 13414046 us | RTF_wall 1.380
+REF: fue tanta la cantidad de gente que se concentró que no todos pudieron acceder al funeral en la plaza de san pedro
+HYP: laí la enla
+STREAM 0 | feed cycles 2834810112 | finish cycles 188705267 (786 ms @240MHz) | RTF 1.296 | feed wall 11811710 us | finish wall 786270 us | RTF_wall 1.296
+SHYP: laúí la enlaza
+UTT 1 | audio 9.84s | cycles 3288121414 | RTF 1.392 | wall 13700505 us | RTF_wall 1.392
+REF: el anuncio se hizo tras la conversación telefónica que trump mantuvo con con el presidente de turquía recep tayyip erdo an
+HYP: s la laór
+STREAM 1 | feed cycles 2848416990 | finish cycles 207432280 (864 ms @240MHz) | RTF 1.294 | feed wall 11868406 us | finish wall 864299 us | RTF_wall 1.294
+SHYP: s laótr
+STREAM mean finish 825 ms @240MHz, 825 ms wall
+TOTAL audio 19.6s cycles 6507492506 RTF@240MHz 1.386 wall RTF 1.386
+MEM min free PSRAM 1165888 internal 74200
+PROF features      424818655 cycles   6.5%
+PROF conv0         804821031 cycles  12.4%
+PROF im2col        793657563 cycles  12.2%
+PROF gemm_fe      2791105395 cycles  42.9%
+PROF gemm_k704     847562903 cycles  13.0%
+PROF layernorm     338390048 cycles   5.2%
+PROF gemm         2940885249 cycles  45.2%
+PROF quant         817181375 cycles  12.6%
+PROF act           591928595 cycles   9.1%
+PROF qkv_int8      327415092 cycles   5.0%
+PROF pos            81013029 cycles   1.2%
+PROF attention     973366336 cycles  15.0%
+PROF dwconv        377544643 cycles   5.8%
+PROF head+dec      126644090 cycles   1.9%
+DONE
+I (54173) main_task: Returned from app_main()
+
+===== batch 1 =====
+ nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 00080000
+I (80) boot:  3 model            Unknown data     01 40 00090000 00d60000
+I (87) boot:  4 lm               Unknown data     01 42 00df0000 00150000
+I (93) boot:  5 audio            Unknown data     01 41 00f40000 000c0000
+I (100) boot: End of partition table
+I (103) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0a9f0h ( 43504) map
+I (117) esp_image: segment 1: paddr=0001aa18 vaddr=3fc96700 size=02ec4h ( 11972) load
+I (120) esp_image: segment 2: paddr=0001d8e4 vaddr=40378000 size=02734h ( 10036) load
+I (128) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=27edch (163548) map
+I (157) esp_image: segment 4: paddr=00047f04 vaddr=4037a734 size=0bedch ( 48860) load
+I (167) esp_image: segment 5: paddr=00053de8 vaddr=50000000 size=00020h (    32) load
+I (173) boot: Loaded app from partition at offset 0x10000
+I (173) boot: Disabling RNG early entropy source...
+I (185) octal_psram: vendor id    : 0x0d (AP)
+I (185) octal_psram: dev id       : 0x02 (generation 3)
+I (185) octal_psram: density      : 0x03 (64 Mbit)
+I (187) octal_psram: good-die     : 0x01 (Pass)
+I (191) octal_psram: Latency      : 0x01 (Fixed)
+I (196) octal_psram: VCC          : 0x01 (3V)
+I (200) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (205) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (210) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (214) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (219) octal_psram: DriveStrength: 0x00 (1/1)
+I (224) MSPI Timing: PSRAM timing tuning index: 5
+I (228) esp_psram: Found 8MB PSRAM device
+I (232) esp_psram: Speed: 80MHz
+I (235) cpu_start: Multicore app
+I (523) esp_psram: SPI SRAM memory test OK
+I (532) cpu_start: Pro cpu start user code
+I (532) cpu_start: cpu freq: 240000000 Hz
+I (532) app_init: Application information:
+I (532) app_init: Project name:     tinyasr_fw
+I (536) app_init: App version:      a6e7ca1
+I (540) app_init: Compile time:     Oct 16 2026 05:17:28
+I (545) app_init: ELF file SHA256:  08c34b469...
+I (549) app_init: ESP-IDF:          v5.5.1
+I (553) efuse_init: Min chip rev:     v0.0
+I (557) efuse_init: Max chip rev:     v0.99 
+I (561) efuse_init: Chip rev:         v0.2
+I (565) heap_init: Initializing. RAM available for dynamic allocation:
+I (571) heap_init: At 3FCA17C0 len 00047F50 (287 KiB): RAM
+I (576) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (581) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (587) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (594) spi_flash: detected chip: boya
+I (597) spi_flash: flash io: qio
+I (600) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (606) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (613) main_task: Started on CPU0
+I (637) main_task: Calling app_main()
+CALIB 4M nops: cycles 4019785, time 16749 us
+I (654) tinyasr: model blob 9184992 bytes; free PSRAM 8386156, internal 278488
+I (899) tinyasr: NeMo conformer-ctc-small: 9095800 weight bytes, 3247024 moved to PSRAM | free PSRAM 4920728 internal 264184
+STREAM model: chunk/left defaults, stream ok
+UTT 0 | audio 8.52s | cycles 2805190705 | RTF 1.372 | wall 11688294 us | RTF_wall 1.372
+REF: a dos años del final de la guerra los que eran aliados ahora eran enemigos y la guerra fría comenzó
+HYP: idoíhor
+STREAM 0 | feed cycles 2433299192 | finish cycles 206189900 (859 ms @240MHz) | RTF 1.291 | feed wall 10138748 us | finish wall 859123 us | RTF_wall 1.291
+SHYP: sí lahor lar
+UTT 1 | audio 10.56s | cycles 3595847029 | RTF 1.419 | wall 14982695 us | RTF_wall 1.419
+REF: en muchas otras ciudades italianas así como en todo el mundo en particular en polonia se llevaron a cabo montajes parecidos que vieron muchísimas personas
+HYP: sveda c laba ta gr
+STREAM 1 | feed cycles 3186303433 | finish cycles 123565449 (515 ms @240MHz) | RTF 1.306 | feed wall 13276266 us | finish wall 514855 us | RTF_wall 1.306
+SHYP: vedave c laba tr
+STREAM mean finish 687 ms @240MHz, 687 ms wall
+TOTAL audio 19.1s cycles 6401037734 RTF@240MHz 1.398 wall RTF 1.398
+MEM min free PSRAM 1099248 internal 73856
+PROF features      417891277 cycles   6.5%
+PROF conv0         784868895 cycles  12.3%
+PROF im2col        774439700 cycles  12.1%
+PROF gemm_fe      2726179479 cycles  42.6%
+PROF gemm_k704     851693589 cycles  13.3%
+PROF layernorm     326080394 cycles   5.1%
+PROF gemm         2919076148 cycles  45.6%
+PROF quant         795019621 cycles  12.4%
+PROF act           576740065 cycles   9.0%
+PROF qkv_int8      309939708 cycles   4.8%
+PROF pos            79135919 cycles   1.2%
+PROF attention     957185321 cycles  15.0%
+PROF dwconv        369100534 cycles   5.8%
+PROF head+dec      123643707 cycles   1.9%
+DONE
+I (53190) main_task: Returned from app_main()
+
+===== batch 2 =====
+3: SPI Mode       : QIO
+I (43) boot.esp32s3: SPI Flash Size : 16MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 00080000
+I (80) boot:  3 model            Unknown data     01 40 00090000 00d60000
+I (87) boot:  4 lm               Unknown data     01 42 00df0000 00150000
+I (93) boot:  5 audio            Unknown data     01 41 00f40000 000c0000
+I (100) boot: End of partition table
+I (103) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0a9f0h ( 43504) map
+I (117) esp_image: segment 1: paddr=0001aa18 vaddr=3fc96700 size=02ec4h ( 11972) load
+I (120) esp_image: segment 2: paddr=0001d8e4 vaddr=40378000 size=02734h ( 10036) load
+I (128) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=27edch (163548) map
+I (157) esp_image: segment 4: paddr=00047f04 vaddr=4037a734 size=0bedch ( 48860) load
+I (167) esp_image: segment 5: paddr=00053de8 vaddr=50000000 size=00020h (    32) load
+I (173) boot: Loaded app from partition at offset 0x10000
+I (173) boot: Disabling RNG early entropy source...
+I (185) octal_psram: vendor id    : 0x0d (AP)
+I (185) octal_psram: dev id       : 0x02 (generation 3)
+I (185) octal_psram: density      : 0x03 (64 Mbit)
+I (187) octal_psram: good-die     : 0x01 (Pass)
+I (191) octal_psram: Latency      : 0x01 (Fixed)
+I (196) octal_psram: VCC          : 0x01 (3V)
+I (200) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (205) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (210) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (214) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (219) octal_psram: DriveStrength: 0x00 (1/1)
+I (224) MSPI Timing: PSRAM timing tuning index: 5
+I (228) esp_psram: Found 8MB PSRAM device
+I (232) esp_psram: Speed: 80MHz
+I (235) cpu_start: Multicore app
+I (523) esp_psram: SPI SRAM memory test OK
+I (532) cpu_start: Pro cpu start user code
+I (532) cpu_start: cpu freq: 240000000 Hz
+I (532) app_init: Application information:
+I (532) app_init: Project name:     tinyasr_fw
+I (536) app_init: App version:      a6e7ca1
+I (540) app_init: Compile time:     Oct 16 2026 05:17:28
+I (545) app_init: ELF file SHA256:  08c34b469...
+I (549) app_init: ESP-IDF:          v5.5.1
+I (553) efuse_init: Min chip rev:     v0.0
+I (557) efuse_init: Max chip rev:     v0.99 
+I (561) efuse_init: Chip rev:         v0.2
+I (565) heap_init: Initializing. RAM available for dynamic allocation:
+I (571) heap_init: At 3FCA17C0 len 00047F50 (287 KiB): RAM
+I (576) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (581) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (587) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (594) spi_flash: detected chip: boya
+I (597) spi_flash: flash io: qio
+I (600) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (606) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (613) main_task: Started on CPU0
+I (637) main_task: Calling app_main()
+CALIB 4M nops: cycles 4019785, time 16749 us
+I (654) tinyasr: model blob 9184992 bytes; free PSRAM 8386156, internal 278488
+I (899) tinyasr: NeMo conformer-ctc-small: 9095800 weight bytes, 3247024 moved to PSRAM | free PSRAM 4920728 internal 264184
+STREAM model: chunk/left defaults, stream ok
+UTT 0 | audio 8.76s | cycles 2881954264 | RTF 1.371 | wall 12008142 us | RTF_wall 1.371
+REF: a menor número de rossby menor es la actividad de la estrella en relación con sus inversiones magnéticas
+HYP: a las lars
+STREAM 0 | feed cycles 2461043973 | finish cycles 244574561 (1019 ms @240MHz) | RTF 1.287 | feed wall 10254352 us | finish wall 1019059 us | RTF_wall 1.287
+SHYP: ars las larg
+UTT 1 | audio 9.72s | cycles 3219212563 | RTF 1.380 | wall 13413385 us | RTF_wall 1.380
+REF: la comisión fue la forma en que martelly respondió a las manifestaciones generalizadas que iniciaron en octubre en contra del régimen
+HYP: lar enhe po
+STREAM 1 | feed cycles 2834704360 | finish cycles 188710447 (786 ms @240MHz) | RTF 1.296 | feed wall 11811270 us | finish wall 786292 us | RTF_wall 1.296
+SHYP: la enshe por
+STREAM mean finish 903 ms @240MHz, 903 ms wall
+TOTAL audio 18.5s cycles 6101166827 RTF@240MHz 1.376 wall RTF 1.376
+MEM min free PSRAM 1176472 internal 73856
+PROF features      401815094 cycles   6.6%
+PROF conv0         760757787 cycles  12.5%
+PROF im2col        749900803 cycles  12.3%
+PROF gemm_fe      2633767515 cycles  43.2%
+PROF gemm_k704     805027131 cycles  13.2%
+PROF layernorm     318425779 cycles   5.2%
+PROF gemm         2790766341 cycles  45.7%
+PROF quant         772975138 cycles  12.7%
+PROF act           559024905 cycles   9.2%
+PROF qkv_int8      305846381 cycles   5.0%
+PROF pos            76569437 cycles   1.3%
+PROF attention     857074937 cycles  14.0%
+PROF dwconv        356952226 cycles   5.9%
+PROF head+dec      120033901 cycles   2.0%
+DONE
+I (51020) main_task: Returned from app_main()
+
+===== batch 3 =====
+lt flash chip QIO
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : QIO
+I (43) boot.esp32s3: SPI Flash Size : 16MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 00080000
+I (80) boot:  3 model            Unknown data     01 40 00090000 00d60000
+I (87) boot:  4 lm               Unknown data     01 42 00df0000 00150000
+I (93) boot:  5 audio            Unknown data     01 41 00f40000 000c0000
+I (100) boot: End of partition table
+I (103) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0a9f0h ( 43504) map
+I (117) esp_image: segment 1: paddr=0001aa18 vaddr=3fc96700 size=02ec4h ( 11972) load
+I (120) esp_image: segment 2: paddr=0001d8e4 vaddr=40378000 size=02734h ( 10036) load
+I (128) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=27edch (163548) map
+I (157) esp_image: segment 4: paddr=00047f04 vaddr=4037a734 size=0bedch ( 48860) load
+I (167) esp_image: segment 5: paddr=00053de8 vaddr=50000000 size=00020h (    32) load
+I (173) boot: Loaded app from partition at offset 0x10000
+I (173) boot: Disabling RNG early entropy source...
+I (185) octal_psram: vendor id    : 0x0d (AP)
+I (185) octal_psram: dev id       : 0x02 (generation 3)
+I (185) octal_psram: density      : 0x03 (64 Mbit)
+I (187) octal_psram: good-die     : 0x01 (Pass)
+I (191) octal_psram: Latency      : 0x01 (Fixed)
+I (196) octal_psram: VCC          : 0x01 (3V)
+I (200) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (205) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (210) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (214) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (219) octal_psram: DriveStrength: 0x00 (1/1)
+I (224) MSPI Timing: PSRAM timing tuning index: 5
+I (228) esp_psram: Found 8MB PSRAM device
+I (232) esp_psram: Speed: 80MHz
+I (235) cpu_start: Multicore app
+I (523) esp_psram: SPI SRAM memory test OK
+I (532) cpu_start: Pro cpu start user code
+I (532) cpu_start: cpu freq: 240000000 Hz
+I (532) app_init: Application information:
+I (532) app_init: Project name:     tinyasr_fw
+I (536) app_init: App version:      a6e7ca1
+I (540) app_init: Compile time:     Oct 16 2026 05:17:28
+I (545) app_init: ELF file SHA256:  08c34b469...
+I (549) app_init: ESP-IDF:          v5.5.1
+I (553) efuse_init: Min chip rev:     v0.0
+I (557) efuse_init: Max chip rev:     v0.99 
+I (561) efuse_init: Chip rev:         v0.2
+I (565) heap_init: Initializing. RAM available for dynamic allocation:
+I (571) heap_init: At 3FCA17C0 len 00047F50 (287 KiB): RAM
+I (576) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (581) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (587) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (594) spi_flash: detected chip: boya
+I (597) spi_flash: flash io: qio
+I (600) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (606) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (613) main_task: Started on CPU0
+I (637) main_task: Calling app_main()
+CALIB 4M nops: cycles 4019785, time 16749 us
+I (654) tinyasr: model blob 9184992 bytes; free PSRAM 8386156, internal 278488
+I (899) tinyasr: NeMo conformer-ctc-small: 9095800 weight bytes, 3247024 moved to PSRAM | free PSRAM 4920728 internal 264184
+STREAM model: chunk/left defaults, stream ok
+UTT 0 | audio 7.68s | cycles 2543922121 | RTF 1.380 | wall 10599675 us | RTF_wall 1.380
+REF: el curry es una receta a base de hierbas y especias y que se sirve con carne o vegetales
+HYP: labas
+STREAM 0 | feed cycles 2081273865 | finish cycles 333324571 (1389 ms @240MHz) | RTF 1.310 | feed wall 8671976 us | finish wall 1388851 us | RTF_wall 1.310
+SHYP: bars
+UTT 1 | audio 7.44s | cycles 2408059081 | RTF 1.349 | wall 10033578 us | RTF_wall 1.349
+REF: los cerdos son los portadores de la enfermedad que luego migra a los humanos mediante los mosquitos
+HYP: rshte tvehhe de lasrido
+STREAM 1 | feed cycles 2053615097 | finish cycles 235528706 (981 ms @240MHz) | RTF 1.282 | feed wall 8556731 us | finish wall 981368 us | RTF_wall 1.282
+SHYP: rshportveúrl
+STREAM mean finish 1185 ms @240MHz, 1185 ms wall
+TOTAL audio 15.1s cycles 4951981202 RTF@240MHz 1.365 wall RTF 1.365
+MEM min free PSRAM 1366644 internal 73788
+PROF features      328213577 cycles   6.6%
+PROF conv0         622497505 cycles  12.6%
+PROF im2col        614758393 cycles  12.4%
+PROF gemm_fe      2165502613 cycles  43.7%
+PROF gemm_k704     676811146 cycles  13.7%
+PROF layernorm     258735130 cycles   5.2%
+PROF gemm         2326288290 cycles  47.0%
+PROF quant         635152198 cycles  12.8%
+PROF act           458297490 cycles   9.3%
+PROF qkv_int8      247311649 cycles   5.0%
+PROF pos            62857176 cycles   1.3%
+PROF attention     611211512 cycles  12.3%
+PROF dwconv        295447039 cycles   6.0%
+PROF head+dec       98887777 cycles   2.0%
+DONE
+I (41955) main_task: Returned from app_main()
+
+===== batch 4 =====
+ (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : QIO
+I (43) boot.esp32s3: SPI Flash Size : 16MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 00080000
+I (80) boot:  3 model            Unknown data     01 40 00090000 00d60000
+I (87) boot:  4 lm               Unknown data     01 42 00df0000 00150000
+I (93) boot:  5 audio            Unknown data     01 41 00f40000 000c0000
+I (100) boot: End of partition table
+I (103) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0a9f0h ( 43504) map
+I (117) esp_image: segment 1: paddr=0001aa18 vaddr=3fc96700 size=02ec4h ( 11972) load
+I (120) esp_image: segment 2: paddr=0001d8e4 vaddr=40378000 size=02734h ( 10036) load
+I (128) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=27edch (163548) map
+I (157) esp_image: segment 4: paddr=00047f04 vaddr=4037a734 size=0bedch ( 48860) load
+I (167) esp_image: segment 5: paddr=00053de8 vaddr=50000000 size=00020h (    32) load
+I (173) boot: Loaded app from partition at offset 0x10000
+I (173) boot: Disabling RNG early entropy source...
+I (185) octal_psram: vendor id    : 0x0d (AP)
+I (185) octal_psram: dev id       : 0x02 (generation 3)
+I (185) octal_psram: density      : 0x03 (64 Mbit)
+I (187) octal_psram: good-die     : 0x01 (Pass)
+I (191) octal_psram: Latency      : 0x01 (Fixed)
+I (196) octal_psram: VCC          : 0x01 (3V)
+I (200) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (205) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (210) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (214) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (219) octal_psram: DriveStrength: 0x00 (1/1)
+I (224) MSPI Timing: PSRAM timing tuning index: 4
+I (228) esp_psram: Found 8MB PSRAM device
+I (232) esp_psram: Speed: 80MHz
+I (235) cpu_start: Multicore app
+I (520) esp_psram: SPI SRAM memory test OK
+I (528) cpu_start: Pro cpu start user code
+I (529) cpu_start: cpu freq: 240000000 Hz
+I (529) app_init: Application information:
+I (529) app_init: Project name:     tinyasr_fw
+I (533) app_init: App version:      a6e7ca1
+I (537) app_init: Compile time:     Oct 16 2026 05:17:28
+I (542) app_init: ELF file SHA256:  08c34b469...
+I (546) app_init: ESP-IDF:          v5.5.1
+I (550) efuse_init: Min chip rev:     v0.0
+I (554) efuse_init: Max chip rev:     v0.99 
+I (558) efuse_init: Chip rev:         v0.2
+I (562) heap_init: Initializing. RAM available for dynamic allocation:
+I (568) heap_init: At 3FCA17C0 len 00047F50 (287 KiB): RAM
+I (573) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (578) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (583) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (590) spi_flash: detected chip: boya
+I (593) spi_flash: flash io: qio
+I (596) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (603) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (609) main_task: Started on CPU0
+I (633) main_task: Calling app_main()
+CALIB 4M nops: cycles 4019785, time 16749 us
+I (650) tinyasr: model blob 9184992 bytes; free PSRAM 8386156, internal 278488
+I (895) tinyasr: NeMo conformer-ctc-small: 9095800 weight bytes, 3247024 moved to PSRAM | free PSRAM 4920728 internal 264184
+STREAM model: chunk/left defaults, stream ok
+UTT 0 | audio 9.66s | cycles 3216169345 | RTF 1.387 | wall 13400705 us | RTF_wall 1.387
+REF: las plantas lucen mejor cuando están en un entorno natural por eso resista la tentación de arrancar tan solo un espécimen
+HYP: r donor teloú
+STREAM 0 | feed cycles 2815588901 | finish cycles 177301915 (739 ms @240MHz) | RTF 1.291 | feed wall 11731622 us | finish wall 738756 us | RTF_wall 1.291
+SHYP: srnotura laloú
+UTT 1 | audio 5.88s | cycles 1900097602 | RTF 1.346 | wall 7917073 us | RTF_wall 1.346
+REF: no siempre se precisa un yate en los archipiélagos y lagos
+HYP: veúrs
+STREAM 1 | feed cycles 1620481328 | finish cycles 180963983 (754 ms @240MHz) | RTF 1.277 | feed wall 6752007 us | finish wall 754015 us | RTF_wall 1.277
+SHYP: veúrs
+STREAM mean finish 746 ms @240MHz, 746 ms wall
+TOTAL audio 15.5s cycles 5116266947 RTF@240MHz 1.372 wall RTF 1.372
+MEM min free PSRAM 1183528 internal 74132
+PROF features      337089623 cycles   6.6%
+PROF conv0         638376266 cycles  12.5%
+PROF im2col        630031952 cycles  12.3%
+PROF gemm_fe      2200743434 cycles  43.0%
+PROF gemm_k704     688086599 cycles  13.4%
+PROF layernorm     267490645 cycles   5.2%
+PROF gemm         2368340164 cycles  46.3%
+PROF quant         644858130 cycles  12.6%
+PROF act           468262103 cycles   9.2%
+PROF qkv_int8      256568996 cycles   5.0%
+PROF pos            64589135 cycles   1.3%
+PROF attention     688868405 cycles  13.5%
+PROF dwconv        299934580 cycles   5.9%
+PROF head+dec      100786113 cycles   2.0%
+DONE
+I (43012) main_task: Returned from app_main()
+
+===== batch 5 =====
+ip revision: v0.2
+I (28) boot: efuse block revision: v1.4
+I (31) qio_mode: Enabling default flash chip QIO
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : QIO
+I (43) boot.esp32s3: SPI Flash Size : 16MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 00080000
+I (80) boot:  3 model            Unknown data     01 40 00090000 00d60000
+I (87) boot:  4 lm               Unknown data     01 42 00df0000 00150000
+I (93) boot:  5 audio            Unknown data     01 41 00f40000 000c0000
+I (100) boot: End of partition table
+I (103) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0a9f0h ( 43504) map
+I (117) esp_image: segment 1: paddr=0001aa18 vaddr=3fc96700 size=02ec4h ( 11972) load
+I (120) esp_image: segment 2: paddr=0001d8e4 vaddr=40378000 size=02734h ( 10036) load
+I (128) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=27edch (163548) map
+I (157) esp_image: segment 4: paddr=00047f04 vaddr=4037a734 size=0bedch ( 48860) load
+I (167) esp_image: segment 5: paddr=00053de8 vaddr=50000000 size=00020h (    32) load
+I (173) boot: Loaded app from partition at offset 0x10000
+I (173) boot: Disabling RNG early entropy source...
+I (185) octal_psram: vendor id    : 0x0d (AP)
+I (185) octal_psram: dev id       : 0x02 (generation 3)
+I (185) octal_psram: density      : 0x03 (64 Mbit)
+I (187) octal_psram: good-die     : 0x01 (Pass)
+I (191) octal_psram: Latency      : 0x01 (Fixed)
+I (196) octal_psram: VCC          : 0x01 (3V)
+I (200) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (205) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (210) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (214) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (219) octal_psram: DriveStrength: 0x00 (1/1)
+I (224) MSPI Timing: PSRAM timing tuning index: 4
+I (228) esp_psram: Found 8MB PSRAM device
+I (232) esp_psram: Speed: 80MHz
+I (235) cpu_start: Multicore app
+I (520) esp_psram: SPI SRAM memory test OK
+I (528) cpu_start: Pro cpu start user code
+I (529) cpu_start: cpu freq: 240000000 Hz
+I (529) app_init: Application information:
+I (529) app_init: Project name:     tinyasr_fw
+I (533) app_init: App version:      a6e7ca1
+I (537) app_init: Compile time:     Oct 16 2026 05:17:28
+I (542) app_init: ELF file SHA256:  08c34b469...
+I (546) app_init: ESP-IDF:          v5.5.1
+I (550) efuse_init: Min chip rev:     v0.0
+I (554) efuse_init: Max chip rev:     v0.99 
+I (558) efuse_init: Chip rev:         v0.2
+I (562) heap_init: Initializing. RAM available for dynamic allocation:
+I (568) heap_init: At 3FCA17C0 len 00047F50 (287 KiB): RAM
+I (573) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (578) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (583) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (590) spi_flash: detected chip: boya
+I (593) spi_flash: flash io: qio
+I (596) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (603) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (609) main_task: Started on CPU0
+I (633) main_task: Calling app_main()
+CALIB 4M nops: cycles 4019785, time 16749 us
+I (650) tinyasr: model blob 9184992 bytes; free PSRAM 8386156, internal 278488
+I (895) tinyasr: NeMo conformer-ctc-small: 9095800 weight bytes, 3247024 moved to PSRAM | free PSRAM 4920728 internal 264184
+STREAM model: chunk/left defaults, stream ok
+UTT 0 | audio 9.24s | cycles 3037228492 | RTF 1.370 | wall 12655118 us | RTF_wall 1.370
+REF: los pensamientos de aristóteles en especial las cuestiones de la ciencia incluso la psicología fueron aceptadas
+HYP: das de lacú latr
+STREAM 0 | feed cycles 2770721688 | finish cycles 114714571 (478 ms @240MHz) | RTF 1.301 | feed wall 11544675 us | finish wall 477976 us | RTF_wall 1.301
+SHYP: as lacú lar
+UTT 1 | audio 10.20s | cycles 3407764543 | RTF 1.392 | wall 14199018 us | RTF_wall 1.392
+REF: la bomba atómica opera en base al principio de que se requiere energía para conformar un núcleo con gran cantidad de protones y neutrones
+HYP: b cf gg gran
+STREAM 1 | feed cycles 2880924795 | finish cycles 264757144 (1103 ms @240MHz) | RTF 1.285 | feed wall 12003854 us | finish wall 1103154 us | RTF_wall 1.285
+SHYP: egr
+STREAM mean finish 791 ms @240MHz, 791 ms wall
+TOTAL audio 19.4s cycles 6444993035 RTF@240MHz 1.381 wall RTF 1.381
+MEM min free PSRAM 1134136 internal 73712
+PROF features      422651870 cycles   6.6%
+PROF conv0         798238237 cycles  12.4%
+PROF im2col        786983369 cycles  12.2%
+PROF gemm_fe      2750661167 cycles  42.7%
+PROF gemm_k704     840048043 cycles  13.0%
+PROF layernorm     335348178 cycles   5.2%
+PROF gemm         2920368809 cycles  45.3%
+PROF quant         817201916 cycles  12.7%
+PROF act           586806477 cycles   9.1%
+PROF qkv_int8      320271152 cycles   5.0%
+PROF pos            80464991 cycles   1.2%
+PROF attention     967810334 cycles  15.0%
+PROF dwconv        379206959 cycles   5.9%
+PROF head+dec      124873037 cycles   1.9%
+DONE
+I (53708) main_task: Returned from app_main()
